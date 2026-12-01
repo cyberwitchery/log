@@ -20,7 +20,7 @@ dev log. november brings one release, **0.13.0** on november 5, and a talk.
 
 most of the rest of the month went into hardening: bug fixes, plumbing for
 adapter authors, and tests against live backends. that work matters, but there
-isn’t much to show for it, so we’re brief this week.
+isn’t much to show for it, so we’re brief this month.
 
 ## talking about the future
 
