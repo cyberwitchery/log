@@ -9,6 +9,8 @@ summary: ""
 links:
     - label: What is GitOps?
       url: https://about.gitlab.com/topics/gitops/
+    - label: alembic pipeline
+      url: https://github.com/cyberwitchery/alembic-pipeline
     - label: GitLab
       url: https://gitlab.com
 ---
@@ -42,12 +44,31 @@ VIDEO
 
 ## the workflow, explained
 
-to recap the video, here are the steps you're supposed to take:
+to recap the video, here's how things are supposed to work:
 
-1. you make some kind of change to your schema or mappings
-2. make a merge request (MR) on gitlab
-3. the
+### changes to your source of truth
 
+a source of truth (SoT) is the system that alembic pulls information
+*from*. you're supposed to only have one of those! the data there can
+be pushed out into a multitude of other systems though.
+
+1. the SoT changes, e.g. information about an object is updated
+2. a workflow named "???" is triggered manually on gitlab
+3. the workflow opens a merge request (MR) with information about the
+   planned changes to the other adapters
+
+### changes to the schema
+
+1. you make some kind of change to your schema (or mappings)
+2. open a merge request (MR) on gitlab, wait until the triggered
+   workflows have finished
+3. the effects of the changes are posted as a comment on the MR
+
+### step 4 (shared), optional approval
+
+4. if someone approves or merges the MR, the changes are applied to
+   your running system. if it is instead closed, no changes are
+   propagated and everything stays the same.
 
 to make all of that awesomeness work, there's some necessary
 setup. let's go through it!
