@@ -46,7 +46,7 @@ VIDEO
 
 to recap the video, here's how things are supposed to work:
 
-### changes to your source of truth
+### a) changes to your source of truth
 
 a source of truth (SoT) is the system that alembic pulls information
 *from*. you're supposed to only have one of those! the data there can
@@ -57,14 +57,14 @@ be pushed out into a multitude of other systems though.
 3. the workflow opens a merge request (MR) with information about the
    planned changes to the other adapters
 
-### changes to the schema
+### b) changes to the schema
 
 1. you make some kind of change to your schema (or mappings)
 2. open a merge request (MR) on gitlab, wait until the triggered
    workflows have finished
 3. the effects of the changes are posted as a comment on the MR
 
-### step 4 (shared), optional approval
+### step 4 (shared); optional approval
 
 4. if someone approves or merges the MR, the changes are applied to
    your running system. if it is instead closed, no changes are
@@ -85,3 +85,21 @@ to get the above features to work, you need a few things:
    system has a lot of built-in waiting time, it is much faster to learn
    the basics of alembic locally before trying to get it to work in a
    gitops setting.
+
+## the repo
+
+the next step is to create a repo which will become the central place for
+storing all the files and information necessary. set it up so that you
+have a local copy which is synced with a remote on gitlab. next,
+create a file called `.gitlab-ci.yaml` in the root of the repo and add
+the following code:
+
+```
+include:
+  - project: cyberwitchery/alembic-pipeline
+    ref: main
+    file: gitlab-ci.yml
+
+variables:
+  ALEMBIC_PIPELINE_REF: main # same ref as the include
+```
