@@ -170,10 +170,25 @@ will pick up the job rather than your local runner).
 
 ## the pipeline
 
-still, there's more setup to do! on gitlab, go to
-`Settings -> CI/CD -> Pipeline trigger tokens` and click "Add new
-token". after setting a description and possible expiry date, generate
-the token and copy it to your clipboard.
+still, there's more setup to do! for the pipeline to trigger
+automatically when there's a merge request, a
+[webhook](https://en.wikipedia.org/wiki/Webhook) is required.
+
+on gitlab, go to `Settings -> CI/CD -> Pipeline trigger tokens` and
+click "Add new token". after setting a description and possible expiry
+date, generate the token and copy it to your clipboard. then go into
+`Settings -> Webhooks` and click "Add new webhook". the url must be
+constructed from both the id of your repository (which is found on the
+project's overview page, under the name), and the pipeline trigger
+token just created. put them together using the following shape:
+
+`
+https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
+`
+
+paste the url into "URL" and check the trigger for "Merge request
+events". leave ssl verification on. finish up this step by pressing
+"Add webhook".
 
 ## gitlab token
 
@@ -201,6 +216,14 @@ targeted system. this is also supported via transform scripts added to
 yet another subdirectory called `transforms`. in there, add a script
 for each backend named `map.<backend-name>.yaml` (NOTE TO SELF: does
 .yml work?).
+
+
+## final touches
+
+it's probably a good idea to protect the main branch. this will
+enforce the merge request workflow.
+
+to handle permissions properly, you will need a paid gitlab account.
 
 
 ## parting words
