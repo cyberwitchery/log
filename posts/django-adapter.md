@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: django-adapter
 tags: [alembic, network automation, tooling]
 summary: "alembic’s django adapter turns your data model into a small dcim of your own<br/>`cargo install alembic-cli`"
+description: "alembic’s django adapter generates a runnable django app from your data model, with models, an admin and a rest api, and your inventory already loaded."
 "links?": true
 links:
     - label: repo

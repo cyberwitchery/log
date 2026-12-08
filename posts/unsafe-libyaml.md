@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: unsafe-libyaml
 tags: [security, supply chain, ai]
 summary: "in this post, we follow one unmaintained-crate advisory through the org, and what it took to retire it.<br/>`RUSTSEC-2024-0449`"
+description: "RUSTSEC-2024-0449 marks unsafe-libyaml as unmaintained. how we moved seven rust repos from serde_yaml_ng to serde-saphyr, and what changed in parsing."
 "links?": true
 links:
     - label: the advisory

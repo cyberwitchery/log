@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: netbox.rs
 tags: [network automation, tooling, release]
 summary: "interact with netbox in your code and cli <br/>`cargo install netbox-cli`"
+description: "netbox.rs is a rust client for netbox: bindings generated from the openapi spec, an ergonomic client for your code, and a cli for the terminal."
 "links?": true
 links:
     - label: repo

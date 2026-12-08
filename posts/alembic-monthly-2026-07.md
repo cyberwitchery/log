@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: alembic-dev-log-2026-07
 tags: [alembic, network automation, newsletter]
 summary: "three releases, a see-before-write for schema, and files that refuse typos.<br/>`cargo install alembic-cli`"
+description: "alembic dev log for july 2026: releases 0.6.0 to 0.8.0, schema changes previewed in the plan, unknown keys rejected as errors, and 50k-object tests."
 "links?": true
 links:
     - label: repo

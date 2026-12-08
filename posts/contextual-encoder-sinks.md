@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: contextual-encoder-after-done
 tags: [security, rust, tooling]
 summary: "five releases and a bunch of breaking changes after we called it done.<br/>`cargo add contextual-encoder`"
+description: "what five more releases of contextual-encoder taught us about output encoding: boundaries at the edges of a value, sinks with two parsers, and fuzzing."
 "links?": true
 links:
     - label: repo

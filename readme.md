@@ -24,6 +24,8 @@ Post body in markdown.
 
 optional frontmatter fields:
 
+- `description`: what search results and link previews show. defaults to the
+  summary, up to its first `<br/>`
 - `links?`: set to `true` to display a list of links
 - `links`: a list of `{label, url}` objects rendered below the post
 

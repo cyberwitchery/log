@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: sbom-diff
 tags: [supply chain, tooling, release]
 summary: "diff your sboms, catch surprises before they ship<br/>`cargo install sbom-diff`"
+description: "sbom-diff compares two cyclonedx or spdx sboms and reports added and removed dependencies, version bumps and license changes, with gates for ci."
 "links?": true
 links:
     - label: repo

@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: drift-detection
 tags: [alembic, network automation, tooling]
 summary: "netbox says one thing, dns another. how to find out what moved, and what to do about it.<br/>`cargo install alembic-cli`"
+description: "someone always changes a downstream system by hand. alembic’s plan --report shows what changed, what is missing and what is extra, and writes nothing."
 "links?": true
 links:
     - label: repo

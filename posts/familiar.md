@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: familiar
 tags: [ai, agents, tooling, release]
 summary: "compose and invoke agent prompts from reusable templates: conjurings + invocations. <br/>`pip install familiar`"
+description: "familiar is a small cli that composes agent prompts from reusable templates and runs repeatable task prompts, with a linter and a plugin system."
 "links?": true
 links:
     - label: repo

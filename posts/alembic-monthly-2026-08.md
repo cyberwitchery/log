@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: alembic-dev-log-2026-08
 tags: [alembic, network automation, newsletter]
 summary: "0.9.0: a larger team, identity through uid, and an operating guide for agents.<br/>`cargo install alembic-cli`"
+description: "alembic dev log for august 2026: release 0.9.0, a larger team, object identity through uid, inventory scopes, and an operating guide for coding agents."
 "links?": true
 links:
     - label: repo

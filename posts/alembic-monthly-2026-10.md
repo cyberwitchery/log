@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: alembic-dev-log-2026-10
 tags: [alembic, network automation, newsletter]
 summary: "0.11.0 and 0.12.0: a consolidation month, making the pieces fit together.<br/>`cargo install alembic-cli`"
+description: "alembic dev log for october 2026: releases 0.11.0 and 0.12.0, an apply that refuses stale plans, documented exit codes, and a new yaml reader."
 "links?": true
 links:
     - label: repo

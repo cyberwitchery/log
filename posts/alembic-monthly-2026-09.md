@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: alembic-dev-log-2026-09
 tags: [alembic, network automation, newsletter]
 summary: "0.10.0, a first demo, and alembic inside netbox and nautobot.<br/>`cargo install alembic-cli`"
+description: "alembic dev log for september 2026: release 0.10.0, a first public demo video, and plugins that run alembic from inside netbox and nautobot."
 "links?": true
 links:
     - label: repo

@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: netform
 tags: [network automation, tooling, release]
 summary: "parse and diff network configs, catch drift before it bites<br/>`cargo install netform_cli`"
+description: "netform parses network device configs into a lossless tree and diffs them by structure, without noise from comments, reordering or whitespace."
 "links?": true
 links:
     - label: repo

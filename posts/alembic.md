@@ -3,8 +3,9 @@ title: "alembic: a data-model-first dcim/ipam converger"
 date: 2026-03-04
 author: "Veit Heller"
 slug: alembic
-tags: [network automation, tooling, release]
+tags: [alembic, network automation, tooling, release]
 summary: "sync your infrastructure data across netbox and nautobot<br/>`cargo install alembic-cli`"
+description: "the announcement of alembic: define your infrastructure data once in yaml, review a deterministic plan, and converge it across netbox and nautobot."
 "links?": true
 links:
     - label: repo

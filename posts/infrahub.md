@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: infrahub.rs
 tags: [network automation, tooling, release]
 summary: "talk to infrahub from rust, with typed graphql operations<br/>`cargo add infrahub`"
+description: "infrahub.rs is a rust client for infrahub: a base crate for graphql, pagination and branches, and a code generator for typed helpers from your schema."
 "links?": true
 links:
     - label: repo

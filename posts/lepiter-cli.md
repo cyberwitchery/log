@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: lepiter-cli
 tags: [tooling, release]
 summary: "browse, search, and edit lepiter knowledge bases from your terminal<br/>`cargo install lepiter-cli`"
+description: "lepiter-cli is a terminal tool for browsing, searching and editing lepiter knowledge bases, the notebook format behind glamorous toolkit."
 "links?": true
 links:
     - label: repo

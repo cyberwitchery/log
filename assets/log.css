@@ -278,11 +278,14 @@ h1, h2, h3 { font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 
 
 /* ---- footer (same as the main site) --------------------- */
 .foot { border-top:1px solid var(--line); background:var(--panel); }
-.foot .wrap { padding-block:28px 48px; display:flex; justify-content:space-between; align-items:center; gap:16px 32px; flex-wrap:wrap; font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mut); }
-.foot .copy { display:flex; gap:10px; align-items:center; color:var(--fg); }
+.foot .wrap { padding-block:40px 48px; font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mut); }
+.foot .fcols { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; }
+.foot .fcols > div { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.foot .fcols .label { color:var(--fg); margin-bottom:4px; }
+.foot .fcols a { color:var(--mut); overflow-wrap:anywhere; }
+.foot .copy { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:var(--fg); margin-top:40px; padding-top:20px; border-top:1px solid var(--line); }
+.foot .copy a { margin-left:auto; color:var(--mut); }
 .foot .copy svg { width:18px; height:18px; }
-.foot nav { display:flex; gap:4px 20px; flex-wrap:wrap; }
-.foot nav a { color:var(--mut); }
 
 /* ============================================================
    pandoc / skylighting syntax tokens.
@@ -349,10 +352,11 @@ h1, h2, h3 { font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 
   .post-body h2 { font-size:20px; }
 
   .foot { background:none; }
-  .foot .wrap { flex-direction:column; align-items:flex-start; gap:4px; padding-block:24px 40px; }
-  .foot .copy { order:2; margin-top:12px; color:var(--mut); }
+  .foot .wrap { padding-block:28px 40px; }
+  .foot .fcols { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 20px; }
+  .foot .fcols > div { gap:0; }
+  .foot .fcols a { display:flex; align-items:center; min-height:40px; }
+  .foot .copy { margin-top:28px; color:var(--mut); }
+  .foot .copy a { order:-1; flex-basis:100%; margin:0 0 6px; }
   .foot .copy svg { display:none; }
-  .foot nav { gap:4px 24px; }
-  .foot nav a { display:flex; align-items:center; min-height:44px; }
-  .foot nav a:first-child { flex-basis:100%; }
 }

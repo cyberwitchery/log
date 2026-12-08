@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: alembic-dev-log-2026-11
 tags: [alembic, network automation, newsletter]
 summary: "0.13.0, a talk at denog 18, and a short issue for a hardening month.<br/>`cargo install alembic-cli`"
+description: "alembic dev log for november 2026: release 0.13.0 with bulk writes to netbox, a talk at denog 18, uids without uuids, and the eve-ng and ripe adapters."
 "links?": true
 links:
     - label: repo

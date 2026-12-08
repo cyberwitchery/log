@@ -16,7 +16,22 @@ import yaml
 
 BASE_URL = "https://cyberwitchery.com/log"
 SITE_NAME = "cyberwitchery lab"
-ORG = {"@type": "Organization", "name": SITE_NAME, "url": "https://cyberwitchery.com/"}
+# the organization node the main site declares; the same @id makes the log's
+# publisher and the site's organization one entity.
+ORG = {
+    "@type": "Organization",
+    "@id": "https://cyberwitchery.com/#org",
+    "name": "cyberwitchery",
+    "url": "https://cyberwitchery.com/",
+}
+BLOG_ID = f"{BASE_URL}/#blog"
+OG_IMAGE = "https://cyberwitchery.com/og.png"
+# a post tagged with a product links to that product's page.
+PRODUCT_PAGES = {"alembic": "/alembic"}
+AUTHOR_URLS = {
+    "veit heller": "https://veitheller.de",
+    "erik svedäng": "https://eriksvedang.com",
+}
 INDEX_DESCRIPTION = (
     "the cyberwitchery lab log: notes on network automation, security "
     "tooling, and the projects we ship, including alembic."
@@ -33,6 +48,26 @@ def truncate(s, limit=160):
     if len(s) <= limit:
         return s
     return s[:limit].rsplit(" ", 1)[0].rstrip() + "…"
+
+
+def summary_prose(summary_html):
+    # a summary may close with a line of code after a <br/> (an install
+    # command, an advisory id). the prose before it is the description.
+    return text_from_html(re.split(r"<br\s*/?>", summary_html, maxsplit=1)[0])
+
+
+def author_entities(author):
+    # "a, b" in the frontmatter is two people.
+    people = []
+    for name in (n.strip() for n in author.split(",")):
+        if not name:
+            continue
+        person = {"@type": "Person", "name": name}
+        url = AUTHOR_URLS.get(name.lower())
+        if url:
+            person["url"] = url
+        people.append(person)
+    return people[0] if len(people) == 1 else people
 
 
 def json_ld_script(data):
@@ -150,6 +185,19 @@ def render_post_markdown(args):
         f.write(header + args["markdown"].lstrip("\n"))
 
 
+def render_index_markdown(posts):
+    # the index as markdown: every post with its date, a link to its markdown
+    # file, and its summary.
+    lines = [f"# {SITE_NAME} log", "", f"{INDEX_DESCRIPTION} {BASE_URL}/", ""]
+    for p in posts:
+        line = f"- {p['date_iso']}: [{p['title']}]({BASE_URL}/{p['md_file']})"
+        if p["description_text"]:
+            line += f": {p['description_text']}"
+        lines.append(line)
+    with open("out/index.md", "w+", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def render_index(tpl, posts, alltags):
     blog_posts = [
         {
@@ -165,6 +213,7 @@ def render_index(tpl, posts, alltags):
         {
             "@context": "https://schema.org",
             "@type": "Blog",
+            "@id": BLOG_ID,
             "name": f"{SITE_NAME} log",
             "url": f"{BASE_URL}/",
             "description": INDEX_DESCRIPTION,
@@ -177,6 +226,7 @@ def render_index(tpl, posts, alltags):
         "posts": posts,
         "alltags": alltags,
         "index_description": INDEX_DESCRIPTION,
+        "og_image": OG_IMAGE,
         "json_ld": json_ld,
     }
     with open("out/index.html", "w+", encoding="utf-8") as f:
@@ -243,13 +293,23 @@ def get_post(target):
     if raw_tags:
         args["has_tags"] = True
         args["tags"] = [{"name": t} for t in raw_tags]
+    product_links = [
+        {"label": t, "url": PRODUCT_PAGES[t]} for t in raw_tags if t in PRODUCT_PAGES
+    ]
+    if product_links:
+        args["links"] = product_links + (args.get("links") or [])
+        args["links?"] = True
 
     canonical = f"{BASE_URL}/{slug}.html"
     args["canonical"] = canonical
-    args["author_entity"] = {"@type": "Person", "name": args["author"]}
+    args["og_image"] = OG_IMAGE
+    args["author_entity"] = author_entities(args["author"])
+    # description is what search results and link previews show. the summary
+    # stays the visible lede, and stands in when there is no description.
     description = (args.get("description") or "").strip()
     if not description:
-        description = text_from_html(args["summary"])
+        description = summary_prose(args["summary"])
+    args["description_text"] = description
     args["meta_description"] = truncate(description)
     args["json_ld"] = json_ld_script(
         {
@@ -257,8 +317,11 @@ def get_post(target):
             "@type": "BlogPosting",
             "headline": args.get("title", ""),
             "description": args["meta_description"],
+            "image": OG_IMAGE,
+            "inLanguage": "en",
             "url": canonical,
             "mainEntityOfPage": canonical,
+            "isPartOf": {"@id": BLOG_ID},
             "datePublished": args["date_iso"],
             "dateModified": args["date_iso"],
             "author": args["author_entity"],
@@ -316,6 +379,7 @@ def main(dry_run=False):
         tpl = f.read()
 
     render_index(tpl, posts, build_alltags(posts))
+    render_index_markdown(posts)
 
     with open("templates/layout.html", encoding="utf-8") as f:
         tpl = f.read()

@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: contextual-encoder
 tags: [security, rust, tooling, release]
 summary: "encode untrusted strings for the context they land in<br/>`cargo add contextual-encoder`"
+description: "contextual-encoder is a zero-dependency rust crate that encodes untrusted strings for the context they land in: html, javascript, css, uri, xml, json."
 "links?": true
 links:
     - label: repo

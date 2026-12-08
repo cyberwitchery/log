@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: nautobot.rs
 tags: [network automation, tooling, release]
 summary: "interact with nautobot in your code and cli<br/>`cargo add nautobot`"
+description: "nautobot.rs is a rust client for nautobot: bindings generated from the openapi spec, an ergonomic client with typed helpers, and a cli."
 "links?": true
 links:
     - label: repo

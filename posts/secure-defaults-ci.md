@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: secure-defaults-ci
 tags: [security, supply chain, tooling]
 summary: "in this post, we examine the ci we run in every repo.<br/>`cargo install sbom-diff unsafe-budget`"
+description: "the ci we run in every cyberwitchery repo, gate by gate: cargo deny, an approved sbom, an unsafe budget, a coverage floor, and releases, ready to paste."
 "links?": true
 links:
     - label: sbom-diff

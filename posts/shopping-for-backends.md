@@ -4,6 +4,7 @@ date: 2026-10-23
 slug: shopping-for-backends
 tags: [alembic, network automation, tooling]
 summary: "in which we help out the imaginary person in charge of choosing a new dcim system"
+description: "choosing a dcim system is easier with realistic data in it. how to load one backend-agnostic inventory into netbox and nautobot with alembic."
 "links?": true
 links:
     - label: repo

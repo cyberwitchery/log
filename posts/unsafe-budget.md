@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: unsafe-budget
 tags: [rust, go, supply chain, tooling, release]
 summary: "keeps the unsafety demons out<br/>`cargo install unsafe-budget`"
+description: "unsafe-budget is a ci tool that tracks unsafe code in rust and go projects and fails the build when usage exceeds a budget you define."
 "links?": true
 links:
     - label: repo

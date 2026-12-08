@@ -5,6 +5,7 @@ author: "Veit Heller"
 slug: heartbeat
 tags: [ai, agents, tooling, release]
 summary: "a cron-driven claude code agent that opens and reviews a small slate of prs each cycle<br/>`git clone git@github.com:cyberwitchery/cwl-agents`"
+description: "heartbeat is a cron-driven claude code agent that sweeps a github org every few hours, opens a small slate of prs, reviews them, and emails a summary."
 "links?": true
 links:
     - label: repo
