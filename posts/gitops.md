@@ -147,7 +147,7 @@ system, it needs a way to run alembic commands on the same machine
 where you run alembic. this can be done with a program called
 `gitlab-runner`, install it with your package manager of choice.
 
-now, in gitlab, go to `Settings > CI/CD > Runners`  and click
+now, in gitlab, go to `Settings -> CI/CD -> Runners`  and click
 "Create project runner". Check "Run untagged jobs" and then click
 "Create runner".
 
@@ -164,16 +164,27 @@ when prompted for executor, choose "shell". you can now start the runner:
 $ gitlab-runner run
 ```
 
-finally, go back to the CI/CD settings page and under Runners >
-Instance, turn off instance runners for this project (otherwise they
+finally, go back to the CI/CD settings page and under `Runners ->
+Instance`, turn off instance runners for this project (otherwise they
 will pick up the job rather than your local runner).
 
 ## the pipeline
 
 still, there's more setup to do! on gitlab, go to
-`Settings > CI/CD > Pipeline trigger tokens` and click "Add new
+`Settings -> CI/CD -> Pipeline trigger tokens` and click "Add new
 token". after setting a description and possible expiry date, generate
 the token and copy it to your clipboard.
+
+## gitlab token
+
+go to `Settings -> Access token` and click "Add new token". Under
+"Role", set it to "Maintainer" and select the scopes "api" and
+"write_repository". Once generated, copy the token to the clipboard.
+
+under `Setting -> CI/CD -> Variables` click "Add variable", make sure
+it is set to "Masked", and turn "Protected" off. In "Key", write
+"GITLAB_TOKEN" and as its value, use the token copied from access
+tokens.
 
 ## target backends
 
