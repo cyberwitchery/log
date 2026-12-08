@@ -15,13 +15,16 @@ links:
       url: https://gitlab.com
 ---
 
-*gitops* is an operational framework used by software teams. it makes
-git and git hosting services like Github or Gitlab into the focal
-point of all development, leveraging concepts such as pull requests
-and continuous integration. by automating tasks that used to be done
-manually, the risk of error is diminished and less time is spent on
-infrastructure minutia. another common term for this way of working is
-*IaC*; "infrastructure as code".
+a software systems grow large, manual methods for managing
+infrastructure stops scaling and busywork slows development speed. an
+antidote to this is *gitops*, an operational framework used by many
+software teams of today. this way of working turns git and git hosting
+services like github or gitlab into the focal point of all
+development, leveraging concepts such as pull requests and continuous
+integration. by automating tasks and turning development practices
+into configuration files, the risk of error is diminished and
+less time is spent on infrastructure minutia. another common term for
+this way of working is *IaC*; "infrastructure as code".
 
 the gitops/IaC mindset works really well with how alembic is designed;
 our human-readable files are a great fit for version control. by
@@ -44,38 +47,37 @@ VIDEO
 
 ## the workflow, explained
 
-to recap the video, here's how things are supposed to work:
+to recap the video, there are two main ways an alembic-oriented
+gitops workflow will trigger:
 
-### a) changes to your source of truth
+### a) your source of truth changes
 
 a source of truth (SoT) is the system that alembic pulls information
 *from*. you're supposed to only have one of those! the data there can
 be pushed out into a multitude of other systems though.
 
-1. the SoT changes, e.g. information about an object is updated
-2. a workflow named "???" is triggered manually on gitlab
+1. the SoT changes, e.g. information about an object is updated.
+2. a workflow named "???" is triggered manually on gitlab.
 3. the workflow opens a merge request (MR) with information about the
-   planned changes to the other adapters
+   planned changes to the other adapters.
 
-### b) changes to the schema
+### b) the schema changes
 
-1. you make some kind of change to your schema (or mappings)
+1. you make some kind of change to your schema (or mappings).
 2. open a merge request (MR) on gitlab, wait until the triggered
-   workflows have finished
-3. the effects of the changes are posted as a comment on the MR
+   workflows have finished.
+3. the effects of the changes are posted as a comment on the MR.
 
-### step 4 (shared); optional approval
+### optional approval (shared)
 
 4. if someone approves or merges the MR, the changes are applied to
-   your running system. if it is instead closed, no changes are
+   your running system. if the MR is closed instead, no changes are
    propagated and everything stays the same.
 
-to make all of that awesomeness work, there's some necessary
-setup. let's go through it!
 
-## prerequisites
+## setup
 
-to get the above features to work, you need a few things:
+to get the above features to work, you'll need a few things:
 
 1. an inventory file that is compatible with one or more alembic
    backends (adapters), e.g. netbox or nautobot.
