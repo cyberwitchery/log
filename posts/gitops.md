@@ -158,7 +158,7 @@ with the runner like so:
 $ gitlab-runner register  --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
 ```
 
-when prompted for executor, choose "custom". you can now start the runner:
+when prompted for executor, choose "shell". you can now start the runner:
 
 ```bash
 $ gitlab-runner run
@@ -175,4 +175,33 @@ still, there's more setup to do! on gitlab, go to
 token". after setting a description and possible expiry date, generate
 the token and copy it to your clipboard.
 
-##
+## target backends
+
+at this point, we could actually run the pipeline (doing so would be a
+good check for making sure that things are correctly set up!) but it
+wouldn't be very interesting, since the imported data isn't pushed out
+to any other backends. to do that, we need to add targets. simply
+create another directory in the root of you repository, and call it
+`targets`. in there, add an alembic config file for each backend that
+you want to target.
+
+of course, we often need to modify the ir a bit to make it fit our
+targeted system. this is also supported via transform scripts added to
+yet another subdirectory called `transforms`. in there, add a script
+for each backend named `map.<backend-name>.yaml` (NOTE TO SELF: does
+.yml work?).
+
+
+## parting words
+
+that was it! now you should have a working gitops setup that can be
+extended with new backends indefinitely. each change to the schema or
+mapping script will go through the merge request workflow and only
+be applied after passing the review. propagating changes in data from
+the source of truth to the target systems will work similarly; a
+manual trigger of the pipeline and then review with a possible
+approval.
+
+we hope that you enjoyed the article and if you try out the workflow,
+please share any feedback on your experience with us so that we can
+improve!
