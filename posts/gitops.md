@@ -53,19 +53,20 @@ gitops workflow will trigger:
 ### a) your source of truth changes
 
 a source of truth (SoT) is the system that alembic pulls information
-*from*. you're supposed to only have one of those! the data there can
+*from*. you're supposed to only have one of those! its data can
 be pushed out into a multitude of other systems though.
 
 1. the SoT changes, e.g. information about an object is updated.
-2. a workflow named "???" is triggered manually on gitlab.
-3. the workflow opens a merge request (MR) with information about the
-   planned changes to the other adapters.
+2. a team member manually triggers a workflow named "???" via the
+   gitlab user interface.
+3. that workflow opens a merge request (MR), listing the the planned
+   changes for each backend.
 
 ### b) the schema changes
 
-1. you make some kind of change to your schema (or mappings).
-2. open a merge request (MR) on gitlab, wait until the triggered
-   workflows have finished.
+1. a team member make some kind of change to the schema (or mappings).
+2. they open a merge request (MR) on gitlab, which triggers a
+   workflow.
 3. the effects of the changes are posted as a comment on the MR.
 
 ### optional approval (shared)
@@ -77,10 +78,10 @@ be pushed out into a multitude of other systems though.
 
 ## setup
 
-to get the above features to work, you'll need a few things:
+to get the above features to work for your own system, you'll need a few things:
 
-1. an inventory file that is compatible with one or more alembic
-   backends (adapters), e.g. netbox or nautobot.
+1. a source of truth that is compatible with alembic, for example
+   netbox or nautobot.
 2. a gitlab account. a free account will have a few minor limitations, but will
    work fine for this example.
 3. some experience working with alembic. since gitlab and their ci
@@ -90,11 +91,11 @@ to get the above features to work, you'll need a few things:
 
 ## the repo
 
-the next step is to create a repo which will become the central place for
-storing all the files and information necessary. set it up so that you
-have a local copy which is synced with a remote on gitlab. next,
-create a file called `.gitlab-ci.yaml` in the root of the repo and add
-the following code:
+the next step is to create a repo which will become the central place
+for storing all the files and information necessary. set it up so that
+you have a local copy which is synced with a remote on gitlab. next,
+create a file called `.gitlab-ci.yal` (not `.yaml`!) in the root of the
+repo and add the following code:
 
 ```
 include:
@@ -105,3 +106,73 @@ include:
 variables:
   ALEMBIC_PIPELINE_REF: main # same ref as the include
 ```
+
+the code included from `alembic-pipeline` will handle all the ci
+scripting for you, all we need to add is the project specific
+configuration files. let's start with the source of truth, defined by
+a file named `source.yml`, which must go into a sub-directory named
+`source`. the contents of the files should be the same as a regular
+alembic config file, just like the one passed via `alembic
+--backend-config`. here's how it can look for netbox:
+
+```yaml
+backend: netbox
+url: http://localhost:8000
+```
+
+password and token could be added in here too, but is more safely handled via
+environment variables.
+
+next up is the schema, this must be something that works with your
+source of truth backend. it will be used to perform `alembic import`
+and thus controls which types are going to be imported.
+
+when you're done with this steps, the repository should look like this:
+
+```
+.
+├── .gitlab-ci.yml
+└── source
+    ├── schema.yml
+    └── source.yml
+```
+
+commit this and push to gitlab. this will add the pipeline to the
+repo, but it won't work until some additional things have been set up.
+
+## the runner
+
+to make the pipeline running on gitlab have an effect on your actual
+system, it needs a way to run alembic commands on the same machine
+where you run alembic. this can be done with a program called
+`gitlab-runner`, install it with your package manager of choice.
+
+now, in gitlab, go to `Settings > CI/CD > Runners`  and click
+"Create project runner". Check "Run untagged jobs" and then click
+"Create runner".
+
+this will take you to a page that shows your runner token. register it
+with the runner like so:
+
+```bash
+$ gitlab-runner register  --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
+```
+
+when prompted for executor, choose "custom". you can now start the runner:
+
+```bash
+$ gitlab-runner run
+```
+
+finally, go back to the CI/CD settings page and under Runners >
+Instance, turn off instance runners for this project (otherwise they
+will pick up the job rather than your local runner).
+
+## the pipeline
+
+still, there's more setup to do! on gitlab, go to
+`Settings > CI/CD > Pipeline trigger tokens` and click "Add new
+token". after setting a description and possible expiry date, generate
+the token and copy it to your clipboard.
+
+##
