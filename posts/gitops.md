@@ -178,9 +178,10 @@ on gitlab, go to `Settings -> CI/CD -> Pipeline trigger tokens` and
 click "Add new token". after setting a description and possible expiry
 date, generate the token and copy it to your clipboard. then go into
 `Settings -> Webhooks` and click "Add new webhook". the url must be
-constructed from both the id of your repository (which is found on the
-project's overview page, under the name), and the pipeline trigger
-token just created. put them together using the following shape:
+constructed from both the project id of your repository (which is
+found on the project's "General Settings" page, next to its name), and
+the pipeline trigger token just created. put them together using the
+following shape:
 
 `
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
@@ -191,6 +192,9 @@ events". leave ssl verification on. finish up this step by pressing
 "Add webhook".
 
 ## gitlab token
+
+for the pipeline to get the necessary rights (e.g. to create its own
+merge requests) it needs a gitlab token.
 
 go to `Settings -> Access token` and click "Add new token". Under
 "Role", set it to "Maintainer" and select the scopes "api" and
@@ -209,7 +213,9 @@ wouldn't be very interesting, since the imported data isn't pushed out
 to any other backends. to do that, we need to add targets. simply
 create another directory in the root of you repository, and call it
 `targets`. in there, add an alembic config file for each backend that
-you want to target.
+you want to target. make sure that the executables for any external
+adaptors are on your path, or that the paths are set correctly in
+relationship to what directory gitlab-runner uses (this can be configured).
 
 of course, we often need to modify the ir a bit to make it fit our
 targeted system. this is also supported via transform scripts added to
