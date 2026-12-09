@@ -15,16 +15,17 @@ links:
       url: https://gitlab.com
 ---
 
-a software systems grow large, manual methods for managing
-infrastructure stops scaling and busywork slows development speed. an
-antidote to this is *gitops*, an operational framework used by many
-software teams of today. this way of working turns git and git hosting
-services like github or gitlab into the focal point of all
-development, leveraging concepts such as pull requests and continuous
-integration. by automating tasks and turning development practices
-into configuration files, the risk of error is diminished and
-less time is spent on infrastructure minutia. another common term for
-this way of working is *IaC*; "infrastructure as code".
+as systems grow large, manual methods for managing infrastructure stop
+scaling with them. keeping everything in sync becomes cumbersome and
+busywork slows development speed. one possible antidote to these
+problems is *gitops*, an operational framework used by many it teams
+of today. this way of working turns git and git hosting services like
+github or gitlab into the focal point of all development, leveraging
+concepts such as pull requests and continuous integration. by
+automating tasks and turning one-off practices into generalized
+workflows, the risk of error is diminished and less time is spent on
+minutia. another common term for this way of working is *IaC*;
+"infrastructure as code".
 
 the gitops/IaC mindset works really well with how alembic is designed;
 our human-readable files are a great fit for version control. by
@@ -34,9 +35,9 @@ history of your system trackable.
 
 in this article we'll take a look at how to set up a gitops workflow
 that interacts with alembic. this example will use gitlab, because
-we support it out of the box. github and other similar services all
-would work roughly the same though, get in touch if you want help
-setting that up!
+that's what we support out of the box. github and other similar
+services all work roughly the same though, get in touch if you want
+help setting that up!
 
 ## motivational video
 
@@ -54,25 +55,30 @@ gitops workflow will trigger:
 
 a source of truth (SoT) is the system that alembic pulls information
 *from*. you're supposed to only have one of those! its data can
-be pushed out into a multitude of other systems though.
+still be pushed out into a multitude of other systems though.
 
 1. the SoT changes, e.g. information about an object is updated.
-2. a team member manually triggers a workflow named "???" via the
-   gitlab user interface.
-3. that workflow opens a merge request (MR), listing the the planned
-   changes for each backend.
+2. a team member manually creates a new pipeline via the gitlab user
+   interface.
+3. that pipeline runs and opens a merge request (MR), listing the the
+   planned changes for each backend.
 
 ### b) the schema changes
 
-1. a team member make some kind of change to the schema (or mappings).
-2. they open a merge request (MR) on gitlab, which triggers a
-   workflow.
-3. the effects of the changes are posted as a comment on the MR.
+1. a team member make some kind of change to the schema or a transform
+   script of any of the targets. the change is pushed to a feature
+   branch on gitlab.
+2. a merge request (MR) is opened, which automatically creates a
+   pipeline.
+3. the planned effects of the changes are posted as a follow-up
+   comment on the MR.
 
-### optional approval (shared)
+### optional approval
+
+the final step of the gitops workflow is shared between *a* and *b*:
 
 4. if someone approves or merges the MR, the changes are applied to
-   your running system. if the MR is closed instead, no changes are
+   your running system. if the MR is instead closed, no changes are
    propagated and everything stays the same.
 
 
