@@ -76,6 +76,9 @@ still be pushed out into a multitude of other systems though.
 
 ### optional approval
 
+generated plans (ir) and emitted files of each adapter are
+added into a subdirectory called `out` as part of the MR.
+
 the final step of the gitops workflow is shared between *a* and *b*:
 
 4. when a maintainer or owner ([1]) approves the MR, it is merged and its
@@ -83,8 +86,6 @@ the final step of the gitops workflow is shared between *a* and *b*:
    also counts as approval and has the same effect. if the MR is
    instead closed, no changes are propagated and everything stays the
    same.
-
-
 
 ## the setup
 
@@ -247,16 +248,26 @@ the name used for its backend config in `/targets`). adding this is
 optional, if a target doesn't have a transform it will fall back to a
 default implementation that passes every object through unmodified.
 
+## target classification
+
+the logic in `alembic-pipeline` divide targets into three different
+groups: drive, emit, and none. a drive target both reads and writes
+data (netbox, nautobot, and infrahub all counts as this). an emit
+target is write-only (the django adapter is a good example of
+this). read-only adapters (such as peeringdb) are none of the above
+and only makes sense as source of truth, not as targets.
+
 ## handling drift
 
-it's possible that your targets will change their information without
-first going through the gitops workflow. such changes are defined as
-*drift* and the pipeline can detect it during its planning step,
+it's possible that your targets will change without first going
+through the gitops workflow, making them diverge from the ir that is
+in the `main` branch of your repo. such changes are defined as *drift*
+and the pipeline can detect it when run manually for *drive* targets,
 opening an issue that describes the change.
 
-to enable this feature, make sure that the "Issues" feature is turned
-on in gitlab, without it the drift report will only go to the job log
-(where it is easily missed).
+to enable this, make sure that the "Issues" feature is turned on in
+gitlab, without it the drift report will only go to the job log (where
+it is easily missed).
 
 ## finishing touches
 
@@ -269,11 +280,10 @@ another loophole is that a merge request can be merged without the
 pipeline finishing first, close that by going to `Settings -> Merge
 requests -> Merge checks` and selecting "Pipelines must succeed".
 
-to handle permissions for who can run the approval jobs, see the
-[readme for
-alembic-pipeline](https://gitlab.com/cyberwitchery/alembic-pipeline). that
-document also contains a lot of the same information as this article,
-but in reference form.
+to learn about more advanced topics, such as setting permissions for
+who can run the approval jobs, or how to configure the targets
+further, see the [readme for
+alembic-pipeline](https://gitlab.com/cyberwitchery/alembic-pipeline).
 
 ## parting words
 
