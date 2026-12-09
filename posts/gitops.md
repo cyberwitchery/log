@@ -28,10 +28,10 @@ minutiae. another common term for this way of working is *IaC*;
 "infrastructure as code".
 
 the gitops/IaC mindset works really well with how alembic is designed;
-our human-readable files are a great fit for version control. by
-committing plans to a repo and having people approve the proposed
-changes before they go live increases accountability and makes the
-history of your system trackable.
+our human-readable files are a great fit for version
+control. committing plans to a repo and having people approve the
+proposed changes before they go live increases accountability and
+makes the history of your system trackable.
 
 in this article we'll take a look at how to set up a gitops workflow
 that interacts with alembic. this example will use gitlab, because
@@ -65,14 +65,14 @@ still be pushed out into a multitude of other systems though.
 
 ### b) the schema changes
 
-1. a team member performs some kind of change to the schema or a
+1. a team member makes a change to the schema or a
    transform script of any of the targets. the change is pushed to a
    feature branch on gitlab.
 2. a merge request (MR) is opened, which automatically creates a
    pipeline and runs it.
 3. the planned effects of the changes are posted as a follow-up
-   comment on the MR. it will flag for deletion of objects or schema
-   provisioning.
+   comment on the MR. plans that delete objects or provision schema
+   are flagged.
 
 ### optional approval
 
@@ -81,7 +81,7 @@ added into a subdirectory called `out` as part of the MR.
 
 the final step of the gitops workflow is shared between *a* and *b*:
 
-4. when a maintainer or owner ([1]) approves the MR, it is merged and its
+4. when a maintainer or owner [^1] approves the MR, it is merged and its
    planned changes are applied to your running system. a manual merge
    also counts as approval and has the same effect. if the MR is
    instead closed, no changes are propagated and everything stays the
@@ -176,7 +176,7 @@ this will take you to a page that shows your runner token. copy it and
 then register it with the runner like so:
 
 ```bash
-$ gitlab-runner register --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
+$ gitlab-runner register --url https://gitlab.com --token glrt-TOKEN-GOES-HERE
 ```
 
 when prompted for executor, choose "shell". you can now start the runner:
@@ -248,7 +248,7 @@ targeted system. this is supported via transform scripts added to yet
 another subdirectory called `transforms`. in there, add a script for
 each backend named `map.<target-name>.yml` (the target-name must match
 the name used for its backend config in `/targets`). adding this is
-optional, if a target doesn't have a transform it will fall back to a
+optional; if a target doesn't have a transform it will fall back to a
 default implementation that passes every object through unmodified.
 
 ## target classification
@@ -300,6 +300,5 @@ triggering of the pipeline and then review with a possible approval.
 we hope that you enjoyed the article. if you try out the workflow,
 please share any feedback on your experience with us!
 
-## footnotes
 
-[1] a user listed in `ALEMBIC_APPROVERS` also works
+[1]: a user listed in `ALEMBIC_APPROVERS` also works
