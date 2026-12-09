@@ -1,16 +1,16 @@
 ---
-title: "gitops"
+title: "how to use gitops with alembic"
 date: 2026-12-13
 author: "Erik Svedäng"
 slug: gitops
 tags: [tutorial, tooling]
-summary: ""
+summary: "a look at the benefits of gitops, how to use it with alembic, and how to set it up"
 "links?": true
 links:
     - label: What is GitOps?
       url: https://about.gitlab.com/topics/gitops/
     - label: alembic pipeline
-      url: https://github.com/cyberwitchery/alembic-pipeline
+      url: https://gitlab.com/cyberwitchery/alembic-pipeline
     - label: GitLab
       url: https://gitlab.com
 ---
@@ -29,7 +29,7 @@ minutiae. another common term for this way of working is *IaC*;
 
 the gitops/IaC mindset works really well with how alembic is designed;
 our human-readable files are a great fit for version control. by
-commiting plans to a repo and having people approve the proposed
+committing plans to a repo and having people approve the proposed
 changes before they go live increases accountability and makes the
 history of your system trackable.
 
@@ -71,18 +71,20 @@ still be pushed out into a multitude of other systems though.
 2. a merge request (MR) is opened, which automatically creates a
    pipeline and runs it.
 3. the planned effects of the changes are posted as a follow-up
-   comment on the MR.
+   comment on the MR. it will flag for deletion of objects or schema
+   provisioning.
 
 ### optional approval
 
 the final step of the gitops workflow is shared between *a* and *b*:
 
-4. if someone approves the MR, it is merged and its planned changes
-   are applied to your running system. a manual merge also counts as
-   approval and has the same effect. if the MR is instead closed, no
-   changes are propagated and everything stays the same.
+4. when a maintainer or owner ([1]) approves the MR, it is merged and its
+   planned changes are applied to your running system. a manual merge
+   also counts as approval and has the same effect. if the MR is
+   instead closed, no changes are propagated and everything stays the
+   same.
 
----
+
 
 ## the setup
 
@@ -161,11 +163,12 @@ repo, but it won't do much until some additional things have been set up.
 ## the runner
 
 to make the pipeline running on gitlab have an effect on your actual
-system, it needs a way to run alembic commands on the same machine
-where you run alembic. this can be done with a program called
-`gitlab-runner`, install it with your package manager of choice.
+system, it needs a way to run alembic commands on the machine that can
+reach your source of truth and backend targets. this can be done
+with a program called `gitlab-runner`, install it with your package
+manager of choice.
 
-now, in gitlab, go to `Settings -> CI/CD -> Runners`  and click
+now, in gitlab, go to `Settings -> CI/CD -> Runners` and click
 "Create project runner". check "Run untagged jobs" and then press
 "Create runner".
 
@@ -173,7 +176,7 @@ this will take you to a page that shows your runner token. copy it and
 then register it with the runner like so:
 
 ```bash
-$ gitlab-runner register  --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
+$ gitlab-runner register --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
 ```
 
 when prompted for executor, choose "shell". you can now start the runner:
@@ -201,9 +204,9 @@ repository (which is found on the project's "General Settings" page,
 next to its name), and the pipeline trigger token just created. put
 them together using the following shape:
 
-`
+```
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
-`
+```
 
 paste the url into "URL" and check the trigger for "Merge request
 events" (leave ssl verification on). finish up this step by pressing
@@ -238,9 +241,10 @@ relationship to what directory gitlab-runner uses (this can be
 [configured](https://docs.gitlab.com/runner/configuration/advanced-configuration/#the-runnerscustom_build_dir-section)).
 
 of course, we often need to modify the ir a bit to make it fit our
-targeted system. this is supported via transform scripts added to
-yet another subdirectory called `transforms`. in there, add a script
-for each backend named `map.<backend-name>.yml`. adding this is
+targeted system. this is supported via transform scripts added to yet
+another subdirectory called `transforms`. in there, add a script for
+each backend named `map.<target-name>.yml` (the target-name must match
+the name used for its backend config in `/targets`). adding this is
 optional, if a target doesn't have a transform it will fall back to a
 default implementation that passes every object through unmodified.
 
@@ -248,12 +252,12 @@ default implementation that passes every object through unmodified.
 
 at this point, it's a good idea to set "allowed to push" to no one for
 the main branch of your repo. that will enforce the merge request
-workflow, so that someone can't accidentally pushes directly to main
+workflow, so that someone can't accidentally push directly to main
 (which won't trigger the ci script).
 
 another loophole is that a merge request can be merged without the
 pipeline finishing first, close that by going to `Settings -> Merge
-requests -> Merge checks` and select "Pipelines must succeed".
+requests -> Merge checks` and selecting "Pipelines must succeed".
 
 to handle permissions for who can run the approval jobs, see the
 [readme for
@@ -272,3 +276,7 @@ triggering of the pipeline and then review with a possible approval.
 
 we hope that you enjoyed the article. if you try out the workflow,
 please share any feedback on your experience with us!
+
+## footnotes
+
+[1] a user listed in `ALEMBIC_APPROVERS` also works
