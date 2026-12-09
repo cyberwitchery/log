@@ -99,8 +99,7 @@ you'll need a few things:
    netbox or nautobot. ideally you also have one or more consumers of
    that information, i.e. "targets"
 2. a machine that will run alembic with git, yq, curl and bash 4.4 installed
-3. a gitlab account. a free account will have a few minor limitations, but will
-   work fine for this example.
+3. a gitlab account.
 4. some experience working with alembic. since gitlab and their ci
    system has a lot of built-in waiting time, it is much faster to learn
    the basics of alembic locally before trying to get it to work in a
@@ -247,6 +246,17 @@ each backend named `map.<target-name>.yml` (the target-name must match
 the name used for its backend config in `/targets`). adding this is
 optional, if a target doesn't have a transform it will fall back to a
 default implementation that passes every object through unmodified.
+
+## handling drift
+
+it's possible that your targets will change their information without
+first going through the gitops workflow. such changes are defined as
+*drift* and the pipeline can detect it during its planning step,
+opening an issue that describes the change.
+
+to enable this feature, make sure that the "Issues" feature is turned
+on in gitlab, without it the drift report will only go to the job log
+(where it is easily missed).
 
 ## finishing touches
 
