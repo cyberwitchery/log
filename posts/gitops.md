@@ -82,12 +82,18 @@ the final step of the gitops workflow is shared between *a* and *b*:
    propagated and everything stays the same.
 
 
-## setup
+## the setup
 
-to get the above features to work for your own system, you'll need a few things:
+the rest of this article will go into detail on how to configure your
+own system so that it can do all the things described above.
+
+## prerequisites
+
+you'll need a few things:
 
 1. a source of truth that is compatible with alembic, for example
-   netbox or nautobot.
+   netbox or nautobot. ideally you also have one or more consumers of
+   that information, i.e. "targets"
 2. a gitlab account. a free account will have a few minor limitations, but will
    work fine for this example.
 3. some experience working with alembic. since gitlab and their ci
@@ -98,10 +104,10 @@ to get the above features to work for your own system, you'll need a few things:
 ## the repo
 
 the next step is to create a repo which will become the central place
-for storing all the files and information necessary. set it up so that
-you have a local copy which is synced with a remote on gitlab. next,
-create a file called `.gitlab-ci.yal` (not `.yaml`!) in the root of the
-repo and add the following code:
+for storing your complete gitops configuration. set it up so that you
+have a local copy which is synced with a remote on gitlab. next,
+create a file called `.gitlab-ci.yml` (not `.yaml`!) in the root of
+the repo and add the following code:
 
 ```
 include:
@@ -113,13 +119,15 @@ variables:
   ALEMBIC_PIPELINE_REF: main # same ref as the include
 ```
 
-the code included from `alembic-pipeline` will handle all the ci
-scripting for you, all we need to add is the project specific
-configuration files. let's start with the source of truth, defined by
-a file named `source.yml`, which must go into a sub-directory named
+this will include code from `alembic-pipeline`, a public repo
+published by cyberwitchery which will handle the ci scripting for you
+&mdash; you only need to add the project specific configuration
+files. let's start with the source of truth. it is defined by a file
+named `source.yml`, which must go into a sub-directory named
 `source`. the contents of the files should be the same as a regular
-alembic config file, just like the one passed via `alembic
---backend-config`. here's how it can look for netbox:
+alembic [backend config
+file](https://github.com/cyberwitchery/alembic/blob/main/docs/cli.md#backend-config). here's
+an example of how it can look for netbox:
 
 ```yaml
 backend: netbox
@@ -129,11 +137,12 @@ url: http://localhost:8000
 password and token could be added in here too, but is more safely handled via
 environment variables.
 
-next up is the schema, this must be something that works with your
-source of truth backend. it will be used to perform `alembic import`
-and thus controls which types are going to be imported.
+next up is the
+[schema](https://github.com/cyberwitchery/alembic/blob/main/docs/ir.md#schema),
+this must be designed to work with your particular source of truth,
+since the ci scripts will use it to perform `alembic import`.
 
-when you're done with this steps, the repository should look like this:
+when you're done with this step, the repository should look like this:
 
 ```
 .
@@ -143,8 +152,8 @@ when you're done with this steps, the repository should look like this:
     └── source.yml
 ```
 
-commit this and push to gitlab. this will add the pipeline to the
-repo, but it won't work until some additional things have been set up.
+commit it and push everything to gitlab. this will add the pipeline to the
+repo, but it won't do much until some additional things have been set up.
 
 ## the runner
 
@@ -154,11 +163,11 @@ where you run alembic. this can be done with a program called
 `gitlab-runner`, install it with your package manager of choice.
 
 now, in gitlab, go to `Settings -> CI/CD -> Runners`  and click
-"Create project runner". Check "Run untagged jobs" and then click
+"Create project runner". Check "Run untagged jobs" and then press
 "Create runner".
 
-this will take you to a page that shows your runner token. register it
-with the runner like so:
+this will take you to a page that shows your runner token. copy it and
+then register it with the runner like so:
 
 ```bash
 $ gitlab-runner register  --url https://gitlab.com  --token glrt-TOKEN-GOES-HERE
@@ -181,26 +190,26 @@ automatically when there's a merge request, a
 [webhook](https://en.wikipedia.org/wiki/Webhook) is required.
 
 on gitlab, go to `Settings -> CI/CD -> Pipeline trigger tokens` and
-click "Add new token". after setting a description and possible expiry
-date, generate the token and copy it to your clipboard. then go into
-`Settings -> Webhooks` and click "Add new webhook". the url must be
-constructed from both the project id of your repository (which is
-found on the project's "General Settings" page, next to its name), and
-the pipeline trigger token just created. put them together using the
-following shape:
+click "Add new token". after setting a description and possible
+expiration date, generate the token and copy it to your
+clipboard. then go into `Settings -> Webhooks` and select "Add new
+webhook". the url must be constructed from both the project id of your
+repository (which is found on the project's "General Settings" page,
+next to its name), and the pipeline trigger token just created. put
+them together using the following shape:
 
 `
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
 `
 
 paste the url into "URL" and check the trigger for "Merge request
-events". leave ssl verification on. finish up this step by pressing
+events" (leave ssl verification on). finish up this step by pressing
 "Add webhook".
 
 ## gitlab token
 
 for the pipeline to get the necessary rights (e.g. to create its own
-merge requests) it needs a gitlab token.
+merge requests, among other things) it needs a gitlab token.
 
 go to `Settings -> Access token` and click "Add new token". Under
 "Role", set it to "Maintainer" and select the scopes "api" and
@@ -215,39 +224,39 @@ tokens.
 
 at this point, we could actually run the pipeline (doing so would be a
 good check for making sure that things are correctly set up!) but it
-wouldn't be very interesting, since the imported data isn't pushed out
-to any other backends. to do that, we need to add targets. simply
-create another directory in the root of you repository, and call it
-`targets`. in there, add an alembic config file for each backend that
-you want to target. make sure that the executables for any external
+wouldn't be very interesting since the imported data isn't pushed out
+to any other backends. to do that, we need to add *targets*.
+
+for that, create another directory in the root of you repository and
+name it `targets`. in there, add an alembic backend config file for
+each target you want. make sure that the executables for any external
 adaptors are on your path, or that the paths are set correctly in
-relationship to what directory gitlab-runner uses (this can be configured).
+relationship to what directory gitlab-runner uses (this can be
+[configured](https://docs.gitlab.com/runner/configuration/advanced-configuration/#the-runnerscustom_build_dir-section)).
 
 of course, we often need to modify the ir a bit to make it fit our
-targeted system. this is also supported via transform scripts added to
+targeted system. this is supported via transform scripts added to
 yet another subdirectory called `transforms`. in there, add a script
-for each backend named `map.<backend-name>.yaml` (NOTE TO SELF: does
-.yml work?).
+for each backend named `map.<backend-name>.yml`.
 
+## finishing touches
 
-## final touches
+at this point, it's probably a good idea to protect the main
+branch. that will enforce the merge request workflow, so that no one
+accidentally push directly to main (which won't trigger the ci script).
 
-it's probably a good idea to protect the main branch. this will
-enforce the merge request workflow.
-
-to handle permissions properly, you will need a paid gitlab account.
-
+note that any person with access to the repo on a free plan will be
+able to merge and approve MRs. to handle such permissions in a more
+sophisticated way, you will need a paid gitlab account.
 
 ## parting words
 
-that was it! now you should have a working gitops setup that can be
-extended with new backends indefinitely. each change to the schema or
-mapping script will go through the merge request workflow and only
+that' it! now you should have a working gitops setup that can be
+extended with new backends as you see fit. each change to the schema
+or mapping script will go through the merge request workflow and only
 be applied after passing the review. propagating changes in data from
 the source of truth to the target systems will work similarly; a
-manual trigger of the pipeline and then review with a possible
-approval.
+triggering of the pipeline and then review with a possible approval.
 
-we hope that you enjoyed the article and if you try out the workflow,
-please share any feedback on your experience with us so that we can
-improve!
+we hope that you enjoyed the article. if you try out the workflow,
+please share any feedback on your experience with us!
