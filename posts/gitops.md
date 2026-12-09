@@ -241,13 +241,16 @@ for each backend named `map.<backend-name>.yml`.
 
 ## finishing touches
 
-at this point, it's probably a good idea to protect the main
-branch. that will enforce the merge request workflow, so that no one
-accidentally push directly to main (which won't trigger the ci script).
+at this point, it's a good idea to set "allowed to push" to no one for
+the main branch of your repo. that will enforce the merge request
+workflow, so that someone can't accidentally push directly to main (which
+won't trigger the ci script).
 
-note that any person with access to the repo on a free plan will be
-able to merge and approve MRs. to handle such permissions in a more
-sophisticated way, you will need a paid gitlab account.
+to handle permissions for who can run the approval jobs, see the
+[readme for
+alembic-pipeline](https://gitlab.com/cyberwitchery/alembic-pipeline). that
+document also contains a lot of the same information as this article,
+but in reference form.
 
 ## parting words
 
