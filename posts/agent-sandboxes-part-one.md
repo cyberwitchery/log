@@ -20,21 +20,22 @@ links:
       url: https://github.com/kubernetes-sigs/agent-sandbox
 ---
 
-this year we helped conceptualize, build, and later reviewed two products that
+this year we helped conceptualize, build, and later review two products that
 run llm agents in production: an agent platform whose agents get a shell, a
 javascript tool and a browser, and a chat assistant with a coding sandbox per
 conversation. both had put real work into their sandboxes, and both took the
 implications of having an agent controlled by someone else run on their infra
 seriously.
 
-this post is about what we learned this year. how to design one, the practices
-that worked in production, the things we thought about for the first time.
+this post is about what we learned from that work. how to design one, the
+practices that worked in production, the things we thought about for the first
+time.
 
 ## a threat model
 
-the code in an agent sandbox was written, or at least steered, by whoever
-got text in the model context. that might be the user, a web page, or a document
-(or any file) the agent read on the user’s behalf.
+the code in an agent sandbox was written, or at least steered, by whoever got
+text into the model’s context. that might be the user, a web page, or a
+document (or any file) the agent read on the user’s behalf.
 
 as a consequence, a sandbox usually protects three things: the platform, other
 tenants, and the user from their own agent. the first two are a container
@@ -121,7 +122,7 @@ bwrap --new-session --die-with-parent \
       ...
 ```
 
-i think **namespaces are the right call** there. the machine and its kernel
+i think namespaces are the right call there. the machine and its kernel
 belong to one user, and the sandbox wraps every single command, so it has to
 start instantly.
 
@@ -205,7 +206,7 @@ access quite well.
 
 ## files
 
-files are fun, because they are both a potential target for exfil and a
+files are fun, because they are both a potential target for exfiltration and a
 potential attack vector through data poisoning/injections.
 
 at the small-task end, the list of mounts is enough of a policy. inputs are
@@ -257,8 +258,8 @@ special treatment here, but somewhat unsurprising. the footguns abound.
 
 ## the network
 
-in my experience this is where the products differ most based on their context.
-i know of four answers that can be true.
+how much network a sandbox gets is, in my experience, where the products differ
+most based on their context. i know of four answers that can be true.
 
 - **none.** the agent that converts files doesn’t need a network. it runs
   parsers over files from strangers, all of which have bugs, ffi access,
@@ -313,7 +314,9 @@ run `git push`, and that needs credentials.
 sandbox-runtime has an option i like a lot, though: the sandbox only sees a
 placeholder, and the proxy on the host swaps in the real value on the way out,
 only towards the hosts it belongs to. that way, the agent can use a credential
-it can’t read. it’s elegant, and i assume pretty fiddly.
+it can’t read. it’s elegant, but it only works if the proxy terminates tls,
+so the sandbox has to trust the proxy’s own certificate authority, and clients
+that pin certificates or bring client certificates break.
 
 as i read it, that is also the only one of these that satisfies aisvs 9.5.4
 once the agent has a shell and needs a credential of any kind. it wants
@@ -385,7 +388,8 @@ much later than when this will be published, things will likely have moved.
 [^4]: it has its own ways to fail, mind. if the host only stops waiting for a
 script when the timeout hits, `while (true) {}` keeps a thread busy until the
 process restarts. the engine has to check a deadline itself, and it needs a
-memory limit. i’ll take a dos over an exfil or breakout anytime, though.
+memory limit. i’ll take a dos over an exfiltration or a breakout anytime,
+though.
 [^5]: the sandbox is one of those files, too. sandbox-runtime’s readme warns
 that a copy installed inside a writable project “can be rewritten by a
 sandboxed command, and the next `srt` there runs the result unsandboxed.”
