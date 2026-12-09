@@ -229,15 +229,18 @@ tokens.
 ## target backends
 
 at this point, we could actually run the pipeline (doing so would be a
-good check for making sure that things are correctly set up!) but it
-wouldn't be very interesting since the imported data isn't pushed out
-to any other backends. to do that, we need to add *targets*.
+good check for making sure that things are correctly set up!) by going
+to the "Pipelines" page of the repo and clicking the "New pipeline"
+button. leave all the settings as is and press "New pipeline" again to
+make it run. go back to the pipeline page to inspect how things are going.
 
-for that, create another directory in the root of your repository and
-name it `targets`. in there, add an alembic backend config file for
-each target you want. make sure that the executables for any external
-adaptors are on your path, or that the paths are set correctly in
-relationship to what directory gitlab-runner uses (this can be
+it just won't be very interesting since the imported data isn't pushed
+out to any other backends, a.k.a. *targets*. to add those, create another
+directory in the root of your repository and name it `targets`. in
+there, add an alembic backend config file for each target you
+desire. make sure that the executables for any external adaptors are on
+your path, or that the paths are set correctly in relationship to what
+directory gitlab-runner uses (this can be
 [configured](https://docs.gitlab.com/runner/configuration/advanced-configuration/#the-runnerscustom_build_dir-section)).
 
 of course, we often need to modify the ir a bit to make it fit our
