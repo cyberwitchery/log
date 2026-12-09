@@ -212,7 +212,11 @@ events" (leave ssl verification on). finish up this step by pressing
 ## gitlab token
 
 for the pipeline to get the necessary rights (e.g. to create its own
-merge requests, among other things) it needs a gitlab token.
+merge requests, among other things) it needs a special access
+token. for a project-wide access token you need a paid premium or
+ultimate account on gitlab. for a free account, you can work around
+this with a personal access token, or a dedicated bot account that is
+given its own token.
 
 go to `Settings -> Access token` and click "Add new token". under
 "Role", set it to "Maintainer" and select the scopes "api" and
