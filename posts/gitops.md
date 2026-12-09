@@ -82,6 +82,7 @@ the final step of the gitops workflow is shared between *a* and *b*:
    approval and has the same effect. if the MR is instead closed, no
    changes are propagated and everything stays the same.
 
+---
 
 ## the setup
 
@@ -95,9 +96,10 @@ you'll need a few things:
 1. a source of truth that is compatible with alembic, for example
    netbox or nautobot. ideally you also have one or more consumers of
    that information, i.e. "targets"
-2. a gitlab account. a free account will have a few minor limitations, but will
+2. a machine that will run alembic with git, yq, curl and bash 4.4 installed
+3. a gitlab account. a free account will have a few minor limitations, but will
    work fine for this example.
-3. some experience working with alembic. since gitlab and their ci
+4. some experience working with alembic. since gitlab and their ci
    system has a lot of built-in waiting time, it is much faster to learn
    the basics of alembic locally before trying to get it to work in a
    gitops setting.
@@ -110,7 +112,7 @@ have a local copy which is synced with a remote on gitlab. next,
 create a file called `.gitlab-ci.yml` (not `.yaml`!) in the root of
 the repo and add the following code:
 
-```
+```yaml
 include:
   - project: cyberwitchery/alembic-pipeline
     ref: main
@@ -136,7 +138,7 @@ url: http://localhost:8000
 ```
 
 password and token could be added in here too, but are more safely handled via
-environment variables.
+environment variables kept on the machine that runs alembic.
 
 next up is the
 [schema](https://github.com/cyberwitchery/alembic/blob/main/docs/ir.md#schema),
@@ -238,7 +240,9 @@ relationship to what directory gitlab-runner uses (this can be
 of course, we often need to modify the ir a bit to make it fit our
 targeted system. this is supported via transform scripts added to
 yet another subdirectory called `transforms`. in there, add a script
-for each backend named `map.<backend-name>.yml`.
+for each backend named `map.<backend-name>.yml`. adding this is
+optional, if a target doesn't have a transform it will fall back to a
+default implementation that passes every object through unmodified.
 
 ## finishing touches
 
