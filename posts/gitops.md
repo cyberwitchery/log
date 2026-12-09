@@ -78,7 +78,7 @@ still be pushed out into a multitude of other systems though.
 
 the final step of the gitops workflow is shared between *a* and *b*:
 
-4. when a maintainer or owner [^1] approves the MR, it is merged and its
+4. when a maintainer or owner[^1] approves the MR, it is merged and its
    planned changes are applied to your running system. a manual merge
    also counts as approval and has the same effect. if the MR is
    instead closed, no changes are propagated and everything stays the
@@ -235,7 +235,7 @@ it just won't be very interesting since the imported data isn't pushed
 out to any other backends, a.k.a. *targets*. to add those, create another
 directory in the root of your repository and name it `targets`. in
 there, add an alembic backend config file for each target you
-desire. make sure that the executables for any external adaptors are on
+desire. make sure that the executables for any external adapters are on
 your path, or that the paths are set correctly in relationship to what
 directory gitlab-runner uses (this can be
 [configured](https://docs.gitlab.com/runner/configuration/advanced-configuration/#the-runnerscustom_build_dir-section)).
@@ -251,22 +251,22 @@ default implementation that passes every object through unmodified.
 ## target classification
 
 the logic in `alembic-pipeline` divides targets into two different
-groups: drive and emite. a drive target both reads and writes data
-(netbox, nautobot, infrahub, and generic adaptors all qualify). an
+groups: drive and emit. a drive target both reads and writes data
+(netbox, nautobot, infrahub, and the generic adapter all qualify). an
 emit target is write-only (the django adapter is a good example of
 this). emit targets are applied immediately in the MR pipeline, with
 their files committed for review, while drive targets wait for
 approval.
 
-depending on the kind of target, it will put its files in various
-pre-defined locations:
+the pipeline writes the files of each target to these locations
+(only emit targets have renders):
 
-- ir goes to ir/resolved.<target>.yaml
-- plans go to out/plan.<target>.yaml
-- emit renders go to out/<target>/
+- the ir goes to `ir/resolved.<target>.yaml`
+- the plan goes to `out/plan.<target>.yaml`
+- emit renders go to `out/<target>/`
 
-read-only adapters (such as peeringdb) does none of the above
-and only make sense as source of truth, not as targets.
+read-only adapters (such as peeringdb) can't be targets; they only
+make sense as a source of truth.
 
 ## handling drift
 
@@ -310,5 +310,4 @@ triggering of the pipeline and then review with a possible approval.
 we hope that you enjoyed the article. if you try out the workflow,
 please share any feedback on your experience with us!
 
-
-[1]: a user listed in `ALEMBIC_APPROVERS` also works
+[^1]: a user listed in `ALEMBIC_APPROVERS` also works.
