@@ -69,7 +69,7 @@ still be pushed out into a multitude of other systems though.
    transform script of any of the targets. the change is pushed to a
    feature branch on gitlab.
 2. a merge request (MR) is opened, which automatically creates a
-   pipeline.
+   pipeline and runs it.
 3. the planned effects of the changes are posted as a follow-up
    comment on the MR.
 
@@ -77,9 +77,10 @@ still be pushed out into a multitude of other systems though.
 
 the final step of the gitops workflow is shared between *a* and *b*:
 
-4. if someone approves or merges the MR, the changes are applied to
-   your running system. if the MR is instead closed, no changes are
-   propagated and everything stays the same.
+4. if someone approves the MR, it is merged and its planned changes
+   are applied to your running system. a manual merge also counts as
+   approval and has the same effect. if the MR is instead closed, no
+   changes are propagated and everything stays the same.
 
 
 ## the setup
