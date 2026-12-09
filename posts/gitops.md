@@ -24,7 +24,7 @@ github or gitlab into the focal point of all development, leveraging
 concepts such as pull requests and continuous integration. by
 automating tasks and turning one-off practices into generalized
 workflows, the risk of error is diminished and less time is spent on
-minutia. another common term for this way of working is *IaC*;
+minutiae. another common term for this way of working is *IaC*;
 "infrastructure as code".
 
 the gitops/IaC mindset works really well with how alembic is designed;
@@ -60,14 +60,14 @@ still be pushed out into a multitude of other systems though.
 1. the SoT changes, e.g. information about an object is updated.
 2. a team member manually creates a new pipeline via the gitlab user
    interface.
-3. that pipeline runs and opens a merge request (MR), listing the the
+3. that pipeline runs and opens a merge request (MR), listing the
    planned changes for each backend.
 
 ### b) the schema changes
 
-1. a team member make some kind of change to the schema or a transform
-   script of any of the targets. the change is pushed to a feature
-   branch on gitlab.
+1. a team member performs some kind of change to the schema or a
+   transform script of any of the targets. the change is pushed to a
+   feature branch on gitlab.
 2. a merge request (MR) is opened, which automatically creates a
    pipeline.
 3. the planned effects of the changes are posted as a follow-up
@@ -134,7 +134,7 @@ backend: netbox
 url: http://localhost:8000
 ```
 
-password and token could be added in here too, but is more safely handled via
+password and token could be added in here too, but are more safely handled via
 environment variables.
 
 next up is the
@@ -163,7 +163,7 @@ where you run alembic. this can be done with a program called
 `gitlab-runner`, install it with your package manager of choice.
 
 now, in gitlab, go to `Settings -> CI/CD -> Runners`  and click
-"Create project runner". Check "Run untagged jobs" and then press
+"Create project runner". check "Run untagged jobs" and then press
 "Create runner".
 
 this will take you to a page that shows your runner token. copy it and
@@ -211,12 +211,12 @@ events" (leave ssl verification on). finish up this step by pressing
 for the pipeline to get the necessary rights (e.g. to create its own
 merge requests, among other things) it needs a gitlab token.
 
-go to `Settings -> Access token` and click "Add new token". Under
+go to `Settings -> Access token` and click "Add new token". under
 "Role", set it to "Maintainer" and select the scopes "api" and
-"write_repository". Once generated, copy the token to the clipboard.
+"write_repository". once generated, copy the token to the clipboard.
 
-under `Setting -> CI/CD -> Variables` click "Add variable", make sure
-it is set to "Masked", and turn "Protected" off. In "Key", write
+under `Settings -> CI/CD -> Variables` click "Add variable", make sure
+it is set to "Masked", and turn "Protected" off. in "Key", write
 "GITLAB_TOKEN" and as its value, use the token copied from access
 tokens.
 
@@ -227,7 +227,7 @@ good check for making sure that things are correctly set up!) but it
 wouldn't be very interesting since the imported data isn't pushed out
 to any other backends. to do that, we need to add *targets*.
 
-for that, create another directory in the root of you repository and
+for that, create another directory in the root of your repository and
 name it `targets`. in there, add an alembic backend config file for
 each target you want. make sure that the executables for any external
 adaptors are on your path, or that the paths are set correctly in
@@ -243,8 +243,12 @@ for each backend named `map.<backend-name>.yml`.
 
 at this point, it's a good idea to set "allowed to push" to no one for
 the main branch of your repo. that will enforce the merge request
-workflow, so that someone can't accidentally push directly to main (which
-won't trigger the ci script).
+workflow, so that someone can't accidentally pushes directly to main
+(which won't trigger the ci script).
+
+another loophole is that a merge request can be merged without the
+pipeline finishing first, close that by going to `Settings -> Merge
+requests -> Merge checks` and select "Pipelines must succeed".
 
 to handle permissions for who can run the approval jobs, see the
 [readme for
@@ -254,7 +258,7 @@ but in reference form.
 
 ## parting words
 
-that' it! now you should have a working gitops setup that can be
+that's it! now you should have a working gitops setup that can be
 extended with new backends as you see fit. each change to the schema
 or mapping script will go through the merge request workflow and only
 be applied after passing the review. propagating changes in data from
