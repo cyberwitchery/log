@@ -165,7 +165,7 @@ reach your source of truth and backend targets. this can be done
 with a program called `gitlab-runner`, install it with your package
 manager of choice.
 
-now, in gitlab, go to `Settings -> CI/CD -> Runners` and click
+now, in gitlab, go to Settings → CI/CD → Runners and click
 "Create project runner". check "Run untagged jobs" and then press
 "Create runner".
 
@@ -182,8 +182,8 @@ when prompted for executor, choose "shell". you can now start the runner:
 $ gitlab-runner run
 ```
 
-finally, go back to the CI/CD settings page and under `Runners ->
-Instance`, turn off instance runners for this project (otherwise they
+finally, go back to the CI/CD settings page and under Runners →
+Instance, turn off instance runners for this project (otherwise they
 will pick up the job rather than your local runner).
 
 ## the pipeline
@@ -192,10 +192,10 @@ still, there's more setup to do! for the pipeline to trigger
 automatically when there's a merge request, a
 [webhook](https://en.wikipedia.org/wiki/Webhook) is required.
 
-on gitlab, go to `Settings -> CI/CD -> Pipeline trigger tokens` and
+on gitlab, go to Settings → CI/CD → Pipeline trigger tokens and
 click "Add new token". after setting a description and possible
 expiration date, generate the token and copy it to your
-clipboard. then go into `Settings -> Webhooks` and select "Add new
+clipboard. then go into Settings → Webhooks and select "Add new
 webhook". the url must be constructed from both the project id of your
 repository (which is found on the project's "General Settings" page,
 next to its name), and the pipeline trigger token just created. put
@@ -203,7 +203,7 @@ them together using the following shape:
 
 ```
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
-```
+``
 
 paste the url into "URL" and check the trigger only for "Merge request
 events" (leave ssl verification on). finish up this step by pressing
@@ -212,17 +212,16 @@ events" (leave ssl verification on). finish up this step by pressing
 ## gitlab token
 
 for the pipeline to get the necessary rights (e.g. to create its own
-merge requests, among other things) it needs a special access
-token. for a project-wide access token you need a paid premium or
-ultimate account on gitlab. for a free account, you can work around
-this with a personal access token, or a dedicated bot account that is
-given its own token.
+merge requests, among other things) it needs an access token. on a
+paid (premium or ultimate) gitlab plan you can use a project access
+token: go to Settings → Access tokens, click "Add new token", set
+"Role" to "Maintainer" and select the "api" scope. on a free plan, use
+a personal access token instead (avatar → Edit profile → Access
+tokens, scope "api"), ideally from a dedicated bot account that you
+add to the project as a maintainer; otherwise everything the pipeline
+does will show up as you.
 
-go to `Settings -> Access token` and click "Add new token". under
-"Role", set it to "Maintainer" and select the scopes "api" and
-"write_repository". once generated, copy the token to the clipboard.
-
-under `Settings -> CI/CD -> Variables` click "Add variable", make sure
+under Settings → CI/CD → Variables click "Add variable", make sure
 it is set to "Masked", and turn "Protected" off. in "Key", write
 "GITLAB_TOKEN" and as its value, use the token copied from access
 tokens.
@@ -294,8 +293,8 @@ workflow, so that someone can't accidentally push directly to main
 (which won't trigger the ci script).
 
 another loophole is that a merge request can be merged without the
-pipeline finishing first, close that by going to `Settings -> Merge
-requests -> Merge checks` and selecting "Pipelines must succeed".
+pipeline finishing first, close that by going to Settings → Merge
+requests → Merge checks and selecting "Pipelines must succeed".
 
 to learn about more advanced topics, such as setting permissions for
 who can run the approval jobs, or how to configure the targets
