@@ -76,9 +76,6 @@ still be pushed out into a multitude of other systems though.
 
 ### optional approval
 
-generated plans (ir) and emitted files of each adapter are
-added into a subdirectory called `out` as part of the MR.
-
 the final step of the gitops workflow is shared between *a* and *b*:
 
 4. when a maintainer or owner [^1] approves the MR, it is merged and its
@@ -208,7 +205,7 @@ them together using the following shape:
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
 ```
 
-paste the url into "URL" and check the trigger for "Merge request
+paste the url into "URL" and check the trigger only for "Merge request
 events" (leave ssl verification on). finish up this step by pressing
 "Add webhook".
 
@@ -253,20 +250,33 @@ default implementation that passes every object through unmodified.
 
 ## target classification
 
-the logic in `alembic-pipeline` divide targets into three different
-groups: drive, emit, and none. a drive target both reads and writes
-data (netbox, nautobot, and infrahub all counts as this). an emit
-target is write-only (the django adapter is a good example of
-this). read-only adapters (such as peeringdb) are none of the above
-and only makes sense as source of truth, not as targets.
+the logic in `alembic-pipeline` divides targets into two different
+groups: drive and emite. a drive target both reads and writes data
+(netbox, nautobot, infrahub, and generic adaptors all qualify). an
+emit target is write-only (the django adapter is a good example of
+this). emit targets are applied immediately in the MR pipeline, with
+their files committed for review, while drive targets wait for
+approval.
+
+depending on the kind of target, it will put its files in various
+pre-defined locations:
+
+- ir goes to ir/resolved.<target>.yaml
+- plans go to out/plan.<target>.yaml
+- emit renders go to out/<target>/
+
+read-only adapters (such as peeringdb) does none of the above
+and only make sense as source of truth, not as targets.
 
 ## handling drift
 
 it's possible that your targets will change without first going
 through the gitops workflow, making them diverge from the ir that is
 in the `main` branch of your repo. such changes are defined as *drift*
-and the pipeline can detect it when run manually for *drive* targets,
-opening an issue that describes the change.
+and the pipeline can detect it when it runs on `main` for *drive*
+targets, opening an issue that describes the change. make it a
+scheduled run if you want to be notified of drift without having to
+manually run the pipeline.
 
 to enable this, make sure that the "Issues" feature is turned on in
 gitlab, without it the drift report will only go to the job log (where
