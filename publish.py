@@ -1,10 +1,13 @@
 import argparse
+import hashlib
 import html
 import json
 import os
 import re
 import shutil
 import sys
+import urllib.error
+import urllib.request
 
 from email import utils
 from datetime import date, datetime, time, timezone
@@ -15,6 +18,12 @@ import yaml
 
 
 BASE_URL = "https://cyberwitchery.com/log"
+
+# indexnow tells bing, yandex and the other participating engines which pages
+# changed. the key file lives at the site root, deployed with the web repo.
+INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
+INDEXNOW_KEY = "80d6f4e59af064a81bf88bcd96f903fb"
+INDEXNOW_STATE = ".indexnow.json"
 SITE_NAME = "cyberwitchery lab"
 # the organization node the main site declares; the same @id makes the log's
 # publisher and the site's organization one entity.
@@ -123,6 +132,64 @@ def upload_files():
             file=sys.stderr,
         )
         sys.exit(1)
+
+
+def published_pages():
+    """every page in out/ by its public url, with a hash of what was uploaded."""
+    pages = {}
+    for name in sorted(os.listdir("out")):
+        if not name.endswith((".html", ".md")):
+            continue
+        with open(os.path.join("out", name), "rb") as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        url = f"{BASE_URL}/" if name == "index.html" else f"{BASE_URL}/{name}"
+        pages[url] = digest
+    return pages
+
+
+def notify_indexnow(pages):
+    """submit the pages that changed since the last accepted submission."""
+    try:
+        with open(INDEXNOW_STATE, encoding="utf-8") as f:
+            previous = json.load(f)
+    except FileNotFoundError:
+        previous = {}
+    changed = [url for url, digest in pages.items() if previous.get(url) != digest]
+    if not changed:
+        print("indexnow: no changed pages")
+        return
+
+    body = json.dumps(
+        {
+            "host": "cyberwitchery.com",
+            "key": INDEXNOW_KEY,
+            "keyLocation": f"https://cyberwitchery.com/{INDEXNOW_KEY}.txt",
+            "urlList": changed,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        INDEXNOW_ENDPOINT,
+        data=body,
+        headers={"Content-Type": "application/json; charset=utf-8"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            status = resp.status
+    except urllib.error.HTTPError as e:
+        status = e.code
+    except urllib.error.URLError as e:
+        print(f"WARNING: indexnow not reached: {e.reason}", file=sys.stderr)
+        return
+
+    # 200 is accepted; 202 is accepted while the key file is still being checked
+    if status not in (200, 202):
+        print(
+            f"WARNING: indexnow refused the submission: HTTP {status}", file=sys.stderr
+        )
+        return
+    with open(INDEXNOW_STATE, "w", encoding="utf-8") as f:
+        json.dump(pages, f, indent=2, sort_keys=True)
+    print(f"indexnow: submitted {len(changed)} page(s), HTTP {status}")
 
 
 def from_path(f):
@@ -414,6 +481,7 @@ def main(dry_run=False):
         return
 
     upload_files()
+    notify_indexnow(published_pages())
 
 
 if __name__ == "__main__":

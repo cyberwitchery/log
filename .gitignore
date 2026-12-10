@@ -4,3 +4,4 @@ config.py
 wip
 out/
 **/.DS_Store
+.indexnow.json

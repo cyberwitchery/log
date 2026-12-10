@@ -20,10 +20,11 @@ links:
       url: https://github.com/kubernetes-sigs/agent-sandbox
 ---
 
-this year we helped conceptualize, build, and later review two products that
+this year we helped conceptualize, build, and later review three products that
 run llm agents in production: an agent platform whose agents get a shell, a
-javascript tool and a browser, and a chat assistant with a coding sandbox per
-conversation. both had put real work into their sandboxes, and both took the
+javascript tool and a browser, a chat assistant with a coding sandbox per
+conversation, and an ide with a per-project sandbox. all had put real work into
+their sandboxes, and all took the
 implications of having an agent controlled by someone else run on their infra
 seriously.
 
@@ -169,11 +170,13 @@ ipsec and rxrpc modules. both almost ruined my day earlier this year.
 
 as far as i can tell, neither needs anything the flags above have under control.
 one half of dirty frag even starts by creating a user namespace, which a command
-inside bubblewrap can usually still do.
+inside bubblewrap can usually still do (unless `--disable-userns` is set
+explicitly).
 
 without a seccomp filter in the sandbox, the fix goes on the host, after you’ve
 read the advisory, and you learn something new about the kernel (ask me how i
-know).
+know). it might look something like this (adjust for `rxrpc` usage etc., and
+read the advisory yourself first):
 
 ```
 blacklist algif_aead
