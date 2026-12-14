@@ -139,8 +139,13 @@ backend: netbox
 url: http://localhost:8000
 ```
 
-password and token could be added in here too, but are more safely handled via
-environment variables kept on the machine that runs alembic.
+password and token could be added in here too, but it is safer to keep
+ those out of the repo and store them as ci/cd variables instead (e.g.
+ `NETBOX_TOKEN`, see [environment
+ variables](https://github.com/cyberwitchery/alembic/blob/main/docs/cli.md#environment-variables)).
+ gitlab passes these to every job as environment variables, where
+ alembic picks them up. we'll add one in the [gitlab
+ token](#gitlab-token) section below, so add this one the same way.
 
 next up is the
 [schema](https://github.com/cyberwitchery/alembic/blob/main/docs/ir.md#schema),
