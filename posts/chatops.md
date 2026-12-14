@@ -18,59 +18,51 @@ alembic ops, the commercial layer on top of alembic.
 
 to make ci/cd workflows more visible and easier to interact with, it
 is often desirable to expose them via chat services and bots, using a
-methodology also known as "chatops". for alembic, this can help team
-members to keep up to date with the latest updates to the system,
-controlling whether changes should be applied, and also handling
-permissions for who can approve them.
+methodology also known as *chatops*. in the case of alembic, this can
+help team members to keep up to date with the latest updates to the
+system, controlling whether changes should be applied, and also
+handling the permissions for who can approve them.
 
-here's a short video demoing how this feature works in practice:
+here's a short video showing how this feature works in practice:
 
 VIDEO
 
 ## prerequisites
 
-now we're going to take a look at how you can set all of this up for
-your own environment. to follow along, you need a working alembic
-system and a slack server where you have the permissions to install
-apps. you also need to get hold of `alembic-controller` &mdash; a small
-utility that is part of `alembic-ops`. please get in touch if this is
-of interest to you!
+we're now going to take a look at how you can set all of this up
+yourself. to follow along, you need a working alembic system and a
+slack server where you have the permissions to install apps. you also
+need to get hold of `alembic-controller` &mdash; a small utility that
+is part of `alembic-ops`. please get in touch if this is of interest
+to you!
 
 ## creating the slack app
 
 first, you need to create a slack app dedicated to alembic. go to
-[https://api.slack.com/apps](https://api.slack.com/apps) and click
-"Create New App", then choose "Starter app". give the app a name and
-choose which workspace it should be created in. after reviewing,
-choose "Create and Install". follow the instructions until you end up
-on the settings page for the new app (it should be on a page with a
-url in the shape of `https://app.slack.com/app-settings/<token-a>/<token-b>/general`).
+[api.slack.com/apps](https://api.slack.com/apps) and click "Create New
+App", then choose "Starter app". give the app a name and choose which
+workspace it should be created for. after the review step, choose
+"Create and Install". follow the instructions until you end up on the
+settings page for the new app.
 
-under the Settings heading on the left, go to Socket Mode and turn
-this feature on. it will allow `alembic-controller` to communicate
-with slack using websockets.
+under the "Settings" heading on the left, go to Socket Mode and turn
+this feature on. that will allow `alembic-controller` to communicate
+with slack using websockets, which is the only way we support.
 
-at the same time, also make sure that Interactivity is turned on under
-"Interactivity & Shortcuts".
+while you're at the settings page, also make sure that Interactivity
+is turned on under "Interactivity & Shortcuts".
 
-## tokens
+## installation and permissions
 
 now make the app-level token. create an xapp-… token under "Basic
 Information" → "App Level Tokens", with the connections:write scope.
 
-set the bot scope. under "OAuth & Permissions", give the bot token the
-chat:write scope.
+under "OAuth & Permissions", give the bot token the chat:write
+scope. copy this token (xoxb-…) and keep it around for later.
 
-## installation & permissions
-
-install the app to the workspace and copy the bot token
-(xoxb-…). then add the bot to a channel. right now anyone with access
-to that channel can use the app, so you might want to restrict that.
-
-for more control, you can further restrict who can actually press the
-"Approve" and "Deny" buttons in the app. to do that, collect the
-member IDs of those users by opening their profile and click "Copy
-member ID"  (the ids looks like `U0123456`).
+next, install the app to the workspace add the bot to a channel. this
+will allow anyone in that channel to use the app, so make sure you
+review who has access.
 
 ## local setup
 
@@ -89,14 +81,24 @@ keep the tokens out of the file. pass them as environment variables
 named `ALEMBIC_CONTROLLER_SLACK_BOT_TOKEN` and
 `ALEMBIC_CONTROLLER_SLACK_APP_TOKEN`.
 
-## tuning (optional)
+the `slack_approvers` field is used to restrict which users can
+actually press the "Approve" and "Deny" buttons in the app. to do
+that, collect the member IDs of those users by opening their profile
+and click "Copy member ID" (the ids looks like `U0123456`). then add
+them as a comma separated string, e.g:
+
+```yaml
+slack_approvers: U0123456, U6543210, U7897890
+```
+
+## additional settings (optional)
 
 you can also set `approval_timeout_secs` (default 3600),
   `notify_noop_plans`, `echo_plan_output` and
   `slack_reconnect_attempts`. check out the readme for
   alembic-controller if you need more info.
 
-## running it
+## taking it for a spin
 
 running this step manually might seem slightly unrealistic, it's of
 course more plausible that you'd want it as part of a ci pipeline
