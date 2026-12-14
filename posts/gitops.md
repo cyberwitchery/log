@@ -24,10 +24,9 @@ github or gitlab into the focal point of all development, leveraging
 concepts such as pull requests and continuous integration. by
 automating tasks and turning one-off practices into generalized
 workflows, the risk of error is diminished and less time is spent on
-minutiae. another common term for this way of working is *IaC*;
-"infrastructure as code".
+minutiae.
 
-the gitops/IaC mindset works really well with how alembic is designed;
+the gitops mindset works really well with how alembic is designed;
 our human-readable files are a great fit for version
 control. committing plans to a repo and having people approve the
 proposed changes before they go live increases accountability and
