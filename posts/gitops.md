@@ -3,7 +3,7 @@ title: "how to use gitops with alembic"
 date: 2026-12-13
 author: "Erik Svedäng"
 slug: gitops
-tags: [tutorial, tooling]
+tags: [alembic, tutorial, tooling]
 summary: "a look at the benefits of gitops, how to use it with alembic, and how to set it up"
 "links?": true
 links:
@@ -96,7 +96,7 @@ you'll need a few things:
 1. a source of truth that is compatible with alembic, for example
    netbox or nautobot. ideally you also have one or more consumers of
    that information, i.e. "targets"
-2. a machine that will run alembic with git, yq, curl and bash 4.4 installed
+2. a machine that will run alembic with git, yq, curl and bash >=4.4 installed
 3. a gitlab account.
 4. some experience working with alembic. since gitlab and their ci
    system has a lot of built-in waiting time, it is much faster to learn
@@ -114,7 +114,7 @@ the repo and add the following code:
 ```yaml
 include:
   - project: cyberwitchery/alembic-pipeline
-    ref: main
+    ref: v0.1.0
     file: gitlab-ci.yml
 
 variables:
@@ -203,7 +203,7 @@ them together using the following shape:
 
 ```
 https://gitlab.com/api/v4/projects/<project-id>/ref/main/trigger/pipeline?token=<triggertoken>&variables[ALEMBIC_EVENT]=approval
-``
+```
 
 paste the url into "URL" and check the trigger only for "Merge request
 events" (leave ssl verification on). finish up this step by pressing
@@ -225,6 +225,9 @@ under Settings → CI/CD → Variables click "Add variable", make sure
 it is set to "Masked", and turn "Protected" off. in "Key", write
 "GITLAB_TOKEN" and as its value, use the token copied from access
 tokens.
+
+**warning** &mdash; since the api key is not protected, anyone with
+access to the repo will have write access to the targets!
 
 ## target backends
 
