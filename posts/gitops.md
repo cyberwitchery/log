@@ -81,11 +81,10 @@ still be pushed out into a multitude of other systems though.
 
 the final step of the gitops workflow is shared between *a* and *b*:
 
-4. when a maintainer or owner[^1] approves the MR, it is merged and its
-   planned changes are applied to your running system. a manual merge
-   also counts as approval and has the same effect. if the MR is
-   instead closed, no changes are propagated and everything stays the
-   same.
+when a maintainer or owner[^1] approves the MR, it is merged and its
+planned changes are applied to your running system. a manual merge
+also counts as approval and has the same effect. if the MR is instead
+closed, no changes are propagated and everything stays the same.
 
 ## the setup
 
