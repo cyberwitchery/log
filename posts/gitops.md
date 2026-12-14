@@ -167,11 +167,11 @@ repo, but it won't do much until some additional things have been set up.
 
 ## the runner
 
-to make the pipeline running on gitlab have an effect on your actual
-system, it needs a way to run alembic commands on the machine that can
-reach your source of truth and backend targets. this can be done
-with a program called `gitlab-runner`, install it with your package
-manager of choice.
+in order for the pipeline running on gitlab to have an effect on your
+actual system, it needs a way to run alembic commands on the machine
+that can reach your source of truth and backend targets. this can be
+done with a program called `gitlab-runner`, install it with your
+package manager of choice.
 
 now, in gitlab, go to Settings → CI/CD → Runners and click
 "Create project runner". check "Run untagged jobs" and then press
