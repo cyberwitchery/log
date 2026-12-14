@@ -44,7 +44,10 @@ help setting that up!
 here's a video of how a simple gitops workflow with alembic can look
 in practice:
 
-VIDEO
+<figure class="post-video">
+<iframe src="https://www.youtube-nocookie.com/embed/t-wL3AJbnTE" title="a gitops workflow with alembic" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<figcaption>fig. 1: a gitops workflow with alembic (<a href="https://www.youtube.com/watch?v=t-wL3AJbnTE">watch on youtube</a>)</figcaption>
+</figure>
 
 ## the workflow, explained
 
