@@ -257,6 +257,7 @@ h1, h2, h3 { font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 
 .post-body img { display:block; width:100%; height:auto; }
 .post-body img.post-image--short { width:auto; max-width:100%; max-height:700px; margin-inline:auto; }
 .post-body figcaption { margin-top:10px; text-align:center; font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mut); }
+.post-body iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; background:var(--panel); }
 
 /* footnotes (pandoc emits section.footnotes) */
 .post-body .footnotes,
