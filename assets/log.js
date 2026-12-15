@@ -1,7 +1,8 @@
 /* ============================================================
    cyberwitchery log — behaviour (vanilla, no dependencies)
    1. theme toggle: system default, manual override, persisted
-   2. tag filter on the index, mirrored in the url as #tag=<name>
+   2. videos in posts: a poster that becomes the player on click
+   3. tag filter on the index, mirrored in the url as #tag=<name>
       so a post's tag links open the index already filtered
    Load with <script src="/log/assets/log.js" defer></script>.
 
@@ -44,6 +45,25 @@
     if (mql.addEventListener) mql.addEventListener('change', onScheme);
     else if (mql.addListener) mql.addListener(onScheme); /* old Safari */
   }
+
+  /* ---- videos (posts) ----------------------------------- */
+  /* a.video-load is a poster that links to the video on youtube. a plain click swaps it
+     for the player, so nothing is requested from youtube before the visitor asks for it.
+     a click with a modifier key, or without this script, follows the link instead */
+  document.addEventListener('click', function (e) {
+    var poster = e.target.closest ? e.target.closest('a.video-load[data-youtube]') : null;
+    if (!poster || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(poster.getAttribute('data-youtube')) + '?autoplay=1';
+    frame.title = poster.getAttribute('data-title') || '';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    poster.parentNode.replaceChild(frame, poster);
+    frame.focus();
+  });
 
   /* ---- tag filter (index only) -------------------------- */
   var filterBar = document.querySelector('.tag-filter');

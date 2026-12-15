@@ -259,6 +259,23 @@ h1, h2, h3 { font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 
 .post-body figcaption { margin-top:10px; text-align:center; font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mut); }
 .post-body iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; background:var(--panel); }
 
+/* videos: a.video-load is a poster that links to the video on youtube, and log.js swaps
+   it for the player on click, so nothing is requested from youtube before that. the
+   poster is dimmed and the overlay keeps its colours in both themes */
+.post-body .video-load { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; background:#0a0a0a; text-decoration:none; }
+.post-body .video-load img { height:100%; object-fit:cover; filter:brightness(.45); transition:filter .15s ease; }
+.post-body .video-load:hover img, .post-body .video-load:focus-visible img { filter:brightness(.6); }
+.post-body .video-load::before {
+  content:"play"; position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%);
+  display:flex; align-items:center; min-height:44px; padding:0 22px;
+  font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; background:#f4f4f4; color:#0a0a0a;
+}
+.post-body .video-load::after {
+  content:"playing loads the video from youtube (google)"; position:absolute; z-index:1; left:0; right:0; bottom:0;
+  padding:10px 14px; text-align:center; border-top:1px solid #262626;
+  font:13px/1.5 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; background:rgba(10,10,10,.88); color:#e4e4e4;
+}
+
 /* footnotes (pandoc emits section.footnotes) */
 .post-body .footnotes,
 .post-footnotes {
