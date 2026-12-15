@@ -290,9 +290,9 @@ targets, opening an issue that describes the change. make it a
 scheduled run if you want to be notified of drift without having to
 manually run the pipeline.
 
-to enable this, make sure that the "Issues" feature is turned on in
-gitlab, without it the drift report will only go to the job log (where
-it is easily missed).
+to enable this, make sure that the "Work items" feature is turned on
+in gitlab, without it the drift report pipeline will fail during the
+plan job.
 
 ## finishing touches
 
