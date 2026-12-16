@@ -7,8 +7,8 @@ tags: [alembic, tutorial, tooling]
 summary: "how to control alembic from your slack channel"
 "links?": true
 links:
-    - label: alembic
-      url: https://gitlab.com/cyberwitchery/alembic
+    - label: repo
+      https://github.com/cyberwitchery/alembic
     - label: slack
       url: https://slack.com
 ---
@@ -20,7 +20,7 @@ to make ci/cd workflows more visible and easier to interact with, it
 is often desirable to expose them via chat services and bots, using a
 methodology known as *chatops*. in the case of alembic, this can help
 team members keep up with changes to the source of truth, control
-whether they're applied, and manage who can approve them".
+whether they're applied, and manage who can approve them.
 
 here's a short video showing how this feature works in practice:
 
@@ -84,13 +84,13 @@ keep the tokens out of the file and pass them as environment variables
 named `ALEMBIC_CONTROLLER_SLACK_BOT_TOKEN` and
 `ALEMBIC_CONTROLLER_SLACK_APP_TOKEN`.
 
-if alembic isn't on `PATH`, you can set it with `cli_path`.
+if alembic isn't on `PATH`, you can point to it with `cli_path`.
 
 the optional field `slack_approvers` is used to restrict which users
 can actually press the "Approve" and "Reject" buttons in the app. to
 enable that, collect the member IDs of those users by opening their
-profile and clicking "Copy member ID" (the ids looks like
-`U0123456`). then add them as a comma separated string, e.g:
+profile and clicking "Copy member ID" (the ids look like
+`U0123456`). then add them as a comma-separated string, e.g:
 
 ```yaml
 slack_approvers: U0123456, U6543210, U7897890
@@ -118,23 +118,23 @@ subcommand. here's how it looks when using a netbox backend:
 alembic-controller plan --backend netbox --file ir.yaml
 ```
 
-note that this requires a properly configured backend,
-e.g. `NETBOX_URL` and `NETBOX_TOKEN`.
+this requires a configured backend; for netbox, set the `NETBOX_URL`
+and `NETBOX_TOKEN` environment variables.
 
 then switch over to the slack channel and approve or reject the
-plan. **warning** approval will make actual changes to your backend,
-so beware of that!
+plan. **warning**: approval will make actual changes to your backend.
 
 ## limitations
 
 note that only one run per app token can wait for approval at once, so
 give concurrent pipelines separate slack apps.
 
-in a ci setup, you'd also want to handle exit codes (0 means success
-or no changes, 3 rejected, 4 timed out, and 75 an apply that the run
-stopped partway). to resume a stopped apply, you need both the saved
-plan and the journal. on a temporary ci runner, store them somewhere
-that outlives the job.
+in a ci setup, you'd also want to handle exit codes (`0` means success
+or no changes, `3` rejected, `4` timed out, and `75` an apply of a built-in
+adapater that stopped partway). to resume a stopped apply, you need
+both the saved plan and the journal
+(`alembic-controller-plan-*.json`). on a temporary ci runner, store
+them somewhere that outlives the job.
 
 ## fin
 
