@@ -46,23 +46,24 @@ end up on the settings page for the new app.
 
 under the "Settings" heading on the left, go to Socket Mode and turn
 this feature on. that will allow `alembic-controller` to communicate
-with slack using websockets (which is the only way we support).
+with slack using websockets (which is currently the only method we
+support).
 
 while you're at the settings page, also make sure that Interactivity
 is turned on under "Interactivity & Shortcuts".
 
 ## installation and permissions
 
-our app needs an app-level token, which is used to give our local
-tools access to the slack api. under "Basic Information" → "App Level
-Tokens", make sure that there's a token with the scope
-connections:write. if not, click the "Generate Token and Scopes"
-button and create a new one with that scope.
+to give local tools access to the slack api, an app-level token is
+required. make sure that there's a token under "Basic Information" →
+"App Level Tokens" and that it has the scope connections:write. if
+not, click the "Generate Token and Scopes" button and create a new one
+with that scope, or modify an existing token.
 
-the app has its own token to communicate back to our cli tool. under
-"Features" → "OAuth & Permissions" → "Scopes", give the bot token the
-chat:write scope if it doesn't have it already. copy this token
-(xoxb-…) and keep it around for later.
+the app also needs its own token to communicate back to the cli
+tool. under "Features" → "OAuth & Permissions" → "Scopes", give the
+bot token the chat:write scope if it doesn't have it already. copy
+this token (it should start with xoxb-…) and keep it around for later.
 
 on the same page, install the app to the workspace add the bot to a
 channel. this will allow anyone in that channel to use the app, so
@@ -81,7 +82,7 @@ slack_channel: "#general"
 
 keep the tokens out of the file and pass them as environment variables
 named `ALEMBIC_CONTROLLER_SLACK_BOT_TOKEN` and
-`ALEMBIC_CONTROLLER_SLACK_APP_TOKEN` instead.
+`ALEMBIC_CONTROLLER_SLACK_APP_TOKEN`.
 
 if alembic isn't on PATH, you can set it with `cli_path`.
 
@@ -95,6 +96,9 @@ them as a comma separated string, e.g:
 slack_approvers: U0123456, U6543210, U7897890
 ```
 
+now only those three users will be authorized to approve or deny plans
+posted to the channel.
+
 ## additional settings (optional)
 
 you can also set `approval_timeout_secs` (default 3600),
@@ -104,9 +108,10 @@ alembic-controller if you need more info.
 
 ## taking it for a spin
 
-running this step manually is slightly unrealistic, in actual setup
-you'd probably want it to be part of a ci pipeline scheduled to run
-daily, or similarly. anyways, to see if the whole thing works, run:
+as mentioned in the video, running this step manually is slightly
+unrealistic &mdash; in actual setup you'd probably want it to be part
+of a ci pipeline scheduled to run with some time interval. anyways, to
+see if the whole thing works, run:
 
 ```bash
 alembic-controller plan --backend netbox --file ir.yaml
@@ -124,3 +129,8 @@ in a ci setup, you'd also want to handle exit codes (0 means success,
 partway). you'll also need to keep what a resume needs. on a temporary
 ci runner, save alembic-controller-plan-*.json and the journal so a
 stopped apply can resume.
+
+## fin
+
+we hope that was inspiring! if you're using both alembic and slack,
+don't hesitate to set up an easy-to-use chatops workflow.
