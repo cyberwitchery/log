@@ -8,7 +8,7 @@ summary: "how to control alembic from your slack channel"
 "links?": true
 links:
     - label: repo
-      https://github.com/cyberwitchery/alembic
+      https: https://github.com/cyberwitchery/alembic
     - label: slack
       url: https://slack.com
 ---
