@@ -8,12 +8,12 @@ summary: "how to control alembic from your slack channel"
 "links?": true
 links:
     - label: repo
-      https: https://github.com/cyberwitchery/alembic
+      url: https://github.com/cyberwitchery/alembic
     - label: slack
       url: https://slack.com
 ---
 
-**disclaimer:** this makes use of certain features only available in
+**disclaimer:** this makes heavy use of features only available in
 alembic ops, the commercial layer on top of alembic.
 
 to make ci/cd workflows more visible and easier to interact with, it
@@ -21,6 +21,12 @@ is often desirable to expose them via chat services and bots, using a
 methodology known as *chatops*. in the case of alembic, this can help
 team members keep up with changes to the source of truth, control
 whether they're applied, and manage who can approve them.
+
+more concretely, our proposed way to set this up is to have ci
+automatically run `alembic plan` for your system and subesequently
+post a message with the proposed diff to one of the channels of your
+team chat (only slack is supported right now). approved people with
+access to that channel can then approve or reject the changes.
 
 here's a short video showing how this feature works in practice:
 
@@ -103,8 +109,8 @@ posted to the channel.
 
 you can also set `approval_timeout_secs` (default 3600),
 `notify_noop_plans`, `echo_plan_output` and
-`slack_reconnect_attempts`. check out the readme for
-`alembic-controller` if you need more info.
+`slack_reconnect_attempts`. if you have access, check out the readme
+for `alembic-controller` for more info.
 
 ## taking it for a spin
 
@@ -129,12 +135,9 @@ plan. **warning**: approval will make actual changes to your backend.
 note that only one run per app token can wait for approval at once, so
 give concurrent pipelines separate slack apps.
 
-in a ci setup, you'd also want to handle exit codes (`0` means success
-or no changes, `3` rejected, `4` timed out, and `75` an apply of a built-in
-adapater that stopped partway). to resume a stopped apply, you need
-both the saved plan and the journal
-(`alembic-controller-plan-*.json`). on a temporary ci runner, store
-them somewhere that outlives the job.
+in a ci setup, you'd also want to handle exit codes. to resume a
+stopped apply, you need both the saved plan and the journal. on a
+temporary ci runner, store them somewhere that outlives the job.
 
 ## fin
 
