@@ -20,13 +20,13 @@ to make ci/cd workflows more visible and easier to interact with, it
 is often desirable to expose them via chat services and bots, using a
 methodology known as *chatops*. in the case of alembic, this can help
 team members keep up with changes to the source of truth, control
-whether they're applied, and manage who can approve them.
-
-more concretely, our proposed way to set this up is to have ci
-automatically run `alembic plan` for your system and subesequently
-post a message with the proposed diff to one of the channels of your
-team chat (only slack is supported right now). approved people with
-access to that channel can then approve or reject the changes.
+whether they're applied, and manage who can approve them. the way to
+achieve this is to have ci periodically run a special tool that can
+invoke both `alembic plan` and `alembic apply` against your system. if
+something changes, the tool will post a message with the proposed diff
+to a channel on your team chat (only slack is supported right
+now). approved people with access to the channel can then approve or
+reject the changes.
 
 here's a short video showing how this feature works in practice:
 
@@ -38,7 +38,8 @@ we're now going to show how you can set all of this up yourself. to
 follow along, you need a working alembic system and a slack server
 where you have the permissions to install apps. you also need to get
 hold of `alembic-controller` &mdash; a small utility that is part of
-`alembic-ops`. please get in touch if this is of interest to you!
+`alembic-ops`, which is currently only available to our
+customers. please get in touch if this is of interest to you!
 
 ## creating the slack app
 
@@ -73,7 +74,8 @@ same page, install the app to the workspace. then copy the token (it
 starts with `xoxb-…`) and keep it around for later.
 
 finally, add the bot to a channel. this will allow anyone in that
-channel to use the app, so make sure that you review who has access!
+channel to use the app, so make sure that you review who has access to
+it.
 
 ## local setup
 
@@ -94,7 +96,7 @@ if alembic isn't on `PATH`, you can point to it with `cli_path`.
 
 the optional field `slack_approvers` is used to restrict which users
 can actually press the "Approve" and "Reject" buttons in the app. to
-enable that, collect the member IDs of those users by opening their
+enable this, collect the member IDs of those users by opening their
 profile and clicking "Copy member ID" (the ids look like
 `U0123456`). then add them as a comma-separated string, e.g:
 
@@ -109,16 +111,17 @@ posted to the channel.
 
 you can also set `approval_timeout_secs` (default 3600),
 `notify_noop_plans`, `echo_plan_output` and
-`slack_reconnect_attempts`. if you have access, check out the readme
-for `alembic-controller` for more info.
+`slack_reconnect_attempts`. check out the readme in
+`alembic-controller` for more info.
 
 ## taking it for a spin
 
-as mentioned in the video, running this step manually is slightly
-unrealistic &mdash; in an actual setup you'd probably want it to be
-part of a ci pipeline scheduled to run with some time
-interval. anyway, to see if the whole thing works, run the `plan`
-subcommand. here's how it looks when using a netbox backend:
+now it's time to run the `alembic-controller` with its `plan`
+subcommand. as mentioned both above and in the video, in an actual
+setup you'd probably want this step to be part of a ci pipeline
+scheduled to run at some time interval. doing it manually like here is
+just a practical way to see if the whole thing works. here's how the
+cli invocation looks when using a netbox backend:
 
 ```bash
 alembic-controller plan --backend netbox --file ir.yaml
