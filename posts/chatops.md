@@ -24,19 +24,18 @@ situations, gitops may be a bit too heavy handed. if you mainly want
 to make ci/cd workflows more visible and easier to interact with, it
 is worth considering to instead expose those via chat bots, using a
 methodology known as *chatops*. while this won't give you the same
-trackability as gitops, their ease of use and practicality is hard to
+trackability as gitops, its ease of use and practicality is hard to
 beat.
 
-in the case of alembic, chatops can specifically help team members
-keep up with changes to the source of truth, control whether those
-changes are applied or not, and manage who can approve them.
-
-in contrast to gitops, which constitutes a whole ci/cd pipeline,
-chatops instead hooks into your existing infrastructure. the essential
-part is to have ci periodically run a special tool that can invoke
-both `alembic plan` and `alembic apply` against your system. if
-something changes, the tool will post a message with the proposed diff
-to a channel on your team chat (only slack is supported right
+for alembic specifically, chatops can help team members keep up with
+changes to the source of truth, control whether those changes are
+applied or not, and manage who can approve them. in contrast to
+gitops, which constitutes a whole ci/cd pipeline, chatops instead
+hooks into your existing infrastructure. the central idea of the setup
+is to have ci periodically run a special tool that can invoke both
+`alembic plan` and `alembic apply` against your system. if something
+changes, the tool will post a message with the proposed diff to a
+channel on your team chat (only slack is supported right
 now). approved people with access to the channel can then approve or
 reject the changes.
 
@@ -52,18 +51,20 @@ and chatops when it comes to alembic:
 1. both techniques makes planned changes to the system visible, before
    they are applied. this is one of the main powers of alembic!
 2. if you often need to change your *model* and how the source of
-   truth is imported, gitops will make that easier and safer. chatops
-   is better suited for a stable system that primarily needs to
-   propagate changes to the *data* on a regular basis.
+   truth is imported, gitops will make that easier and safer due to
+   its trackability and reliance on code review. chatops is better
+   suited for a system with a stable design that primarily needs to
+   propagate changes of the *data* on a regular basis.
 3. gitops require that you use git and gitlab, chatops does not.
+4. both setups let you decide who has the authority to apply changes.
 
 in the end, only you know your team and how it operates. does the bulk
 of your work happen in merge requests or in chat discussion? alembic
 should probably exist where the rest of the action is.
 
 now, if you do decide that chatops is the right tool for your team
-&mdash; please read on! the rest of this article will be a brisk
-tutorial on how to get started.
+&mdash; please read on! the rest of this article will be a tutorial on
+how to get started.
 
 ## setting up chatops
 
