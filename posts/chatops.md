@@ -16,13 +16,25 @@ links:
 **disclaimer:** this makes heavy use of features only available in
 alembic ops, the commercial layer on top of alembic.
 
+a little while back we took a look at how to set up and use [gitops
+for alembic](https://cyberwitchery.com/log/gitops). this is a great
+workflow for teams of people comfortable with git, who like the idea
+of keeping their infrastructure as code. for other workplaces and
+situations, gitops may be a bit too heavy handed. if you mainly want
 to make ci/cd workflows more visible and easier to interact with, it
-is often desirable to expose them via chat services and bots, using a
-methodology known as *chatops*. in the case of alembic, this can help
-team members keep up with changes to the source of truth, control
-whether they're applied, and manage who can approve them. the way to
-achieve this is to have ci periodically run a special tool that can
-invoke both `alembic plan` and `alembic apply` against your system. if
+is worth considering to instead expose those via chat bots, using a
+methodology known as *chatops*. while this won't give you the same
+trackability as gitops, their ease of use and practicality is hard to
+beat.
+
+in the case of alembic, chatops can specifically help team members
+keep up with changes to the source of truth, control whether those
+changes are applied or not, and manage who can approve them.
+
+in contrast to gitops, which constitutes a whole ci/cd pipeline,
+chatops instead hooks into your existing infrastructure. the essential
+part is to have ci periodically run a special tool that can invoke
+both `alembic plan` and `alembic apply` against your system. if
 something changes, the tool will post a message with the proposed diff
 to a channel on your team chat (only slack is supported right
 now). approved people with access to the channel can then approve or
@@ -32,13 +44,33 @@ here's a short video showing how this feature works in practice:
 
 VIDEO
 
-## prerequisites
+## side by side comparison
 
-we're now going to show how you can set all of this up yourself. to
-follow along, you need a working alembic system and a slack server
-where you have the permissions to install apps. you also need to get
-hold of `alembic-controller` &mdash; a small utility that is part of
-`alembic-ops`, which is currently only available to our
+lets summarize the key similaritites and differences between gitops
+and chatops when it comes to alembic:
+
+1. both techniques makes planned changes to the system visible, before
+   they are applied. this is one of the main powers of alembic!
+2. if you often need to change your *model* and how the source of
+   truth is imported, gitops will make that easier and safer. chatops
+   is better suited for a stable system that primarily needs to
+   propagate changes to the *data* on a regular basis.
+3. gitops require that you use git and gitlab, chatops does not.
+
+in the end, only you know your team and how it operates. does the bulk
+of your work happen in merge requests or in chat discussion? alembic
+should probably exist where the rest of the action is.
+
+now, if you do decide that chatops is the right tool for your team
+&mdash; please read on! the rest of this article will be a brisk
+tutorial on how to get started.
+
+## setting up chatops
+
+to be able to follow along, you need a working alembic system and a
+slack server where you have the permissions to install apps. you also
+need to get hold of `alembic-controller`. this is a small utility that
+is part of `alembic-ops` which is currently only available to our
 customers. please get in touch if this is of interest to you!
 
 ## creating the slack app
