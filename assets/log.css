@@ -173,6 +173,8 @@ h1, h2, h3 { font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, 
 /* the install line belongs to the post; the list shows the sentence only */
 .row__sum br, .row__sum br ~ * { display:none; }
 .row__tags  { grid-area:tags;  margin-top:8px; font:12px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--faint); }
+/* same colour as the date; the tags after it stay faint */
+.row__author { color:var(--mut); }
 .row__arrow { grid-area:arrow; align-self:center; font:13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--faint); transition:transform .15s ease; }
 .row:hover .row__title { color:var(--hd); }
 .row:hover .row__arrow { color:var(--hd); transform:translateX(2px); }

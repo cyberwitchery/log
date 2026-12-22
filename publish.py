@@ -254,10 +254,10 @@ def render_post_markdown(args):
 
 def render_index_markdown(posts):
     # the index as markdown: every post with its date, a link to its markdown
-    # file, and its summary.
+    # file, its author, and its summary.
     lines = [f"# {SITE_NAME} log", "", f"{INDEX_DESCRIPTION} {BASE_URL}/", ""]
     for p in posts:
-        line = f"- {p['date_iso']}: [{p['title']}]({BASE_URL}/{p['md_file']})"
+        line = f"- {p['date_iso']}: [{p['title']}]({BASE_URL}/{p['md_file']}), {p['author']}"
         if p["description_text"]:
             line += f": {p['description_text']}"
         lines.append(line)

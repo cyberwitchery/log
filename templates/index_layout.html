@@ -89,7 +89,7 @@
             <span class="row__date">{{date_iso}}</span>
             <span class="row__title">{{title}}</span>
             <div class="row__sum">{{{summary}}}</div>
-            <span class="row__tags">{{#tags}}#{{name}} {{/tags}}</span>
+            <span class="row__tags"><span class="row__author">{{author}}</span>{{#has_tags}} · {{/has_tags}}{{#tags}}#{{name}} {{/tags}}</span>
             <span class="row__arrow" aria-hidden="true">→</span>
           </a>
           {{/posts}}

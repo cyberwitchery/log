@@ -4,7 +4,7 @@ date: 2026-09-10
 author: "Veit Heller"
 slug: one-model-every-tool
 tags: [alembic, network automation, tooling]
-summary: "a fabric shows up as an ansible inventory, a nornir directory, a prometheus target list, an ssh config, a dns zone, a containerlab topology, two diagrams and an avd project. we emit all nine from a single data model model.<br/>`cargo install alembic-cli`"
+summary: "a fabric shows up as an ansible inventory, a nornir directory, a prometheus target list, an ssh config, a dns zone, a containerlab topology, two diagrams and an avd project. we emit all nine from a single data model.<br/>`cargo install alembic-cli`"
 "links?": true
 links:
     - label: repo
